@@ -480,7 +480,7 @@ describe('useProgressiveRecommendationPipeline — A3 (Cache IDB)', () => {
       expect(first.result.current.recommendations.length).toBe(25)
       expect(first.result.current.isLoadingMore).toBe(false)
     })
-    expect(performance.getEntriesByName('animatch:phase2').length).toBeGreaterThan(0)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBeGreaterThan(0)
     await waitFor(() => {
       expect(fakeIdb._stores.get('recommendations')?.size).toBe(1)
     })
@@ -497,8 +497,8 @@ describe('useProgressiveRecommendationPipeline — A3 (Cache IDB)', () => {
       expect(second.result.current.isLoadingMore).toBe(false)
     })
 
-    expect(performance.getEntriesByName('animatch:recsCache:hit').length).toBe(1)
-    expect(performance.getEntriesByName('animatch:phase2').length).toBe(0)
+    expect(performance.getEntriesByName('anijunban:recsCache:hit').length).toBe(1)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBe(0)
   })
 
   it('adicionar 1 anime à lista ou bump de RECOMMENDER_VERSION gera cache miss', async () => {
@@ -523,7 +523,7 @@ describe('useProgressiveRecommendationPipeline — A3 (Cache IDB)', () => {
       expect(withAddedAnime.result.current.recommendations.length).toBe(26)
       expect(withAddedAnime.result.current.isLoadingMore).toBe(false)
     })
-    expect(performance.getEntriesByName('animatch:phase2').length).toBeGreaterThan(0)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBeGreaterThan(0)
     withAddedAnime.unmount()
 
     // Bump de RECOMMENDER_VERSION -> miss e executa Phase 2
@@ -539,7 +539,7 @@ describe('useProgressiveRecommendationPipeline — A3 (Cache IDB)', () => {
       expect(withBumpedVersion.result.current.recommendations.length).toBe(25)
       expect(withBumpedVersion.result.current.isLoadingMore).toBe(false)
     })
-    expect(performance.getEntriesByName('animatch:phase2').length).toBeGreaterThan(0)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBeGreaterThan(0)
   })
 
   it('trocar filtro de formato, ano ou busca dá hit e filtra em memória', async () => {
@@ -583,7 +583,7 @@ describe('useProgressiveRecommendationPipeline — A3 (Cache IDB)', () => {
       expect(filteredHook.result.current.recommendations.length).toBe(12)
     })
     expect(filteredHook.result.current.recommendations.every((r) => r.format === 'MOVIE')).toBe(true)
-    expect(performance.getEntriesByName('animatch:phase2').length).toBe(0)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBe(0)
 
     filteredHook.rerender({
       selectedFormat: 'TV',
@@ -599,7 +599,7 @@ describe('useProgressiveRecommendationPipeline — A3 (Cache IDB)', () => {
         (r) => r.format === 'TV' && Number(r.year) === 2024 && r.title.includes('Planning Anime 1')
       )
     ).toBe(true)
-    expect(performance.getEntriesByName('animatch:phase2').length).toBe(0)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBe(0)
   })
 
   it('faz fallback transparente para Phase 2 quando IDB está indisponível', async () => {
@@ -618,7 +618,7 @@ describe('useProgressiveRecommendationPipeline — A3 (Cache IDB)', () => {
       expect(result.current.isLoadingMore).toBe(false)
     })
     expect(result.current.error).toBeNull()
-    expect(performance.getEntriesByName('animatch:phase2').length).toBeGreaterThan(0)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBeGreaterThan(0)
   })
 
   it('descarta resultado tardio de cache se Phase 2 vencer a corrida (settledRef)', async () => {

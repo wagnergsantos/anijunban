@@ -436,8 +436,8 @@ export default function Dashboard({
             className={styles['dashboard__brand']}
             title={t('dashboard.backToHome', 'Voltar ao início')}
           >
-            <img src="/favicon.svg" alt="AniMatch Logo" className={styles['dashboard__brand-icon']} />
-            <span className={styles['dashboard__brand-text']}>AniMatch</span>
+            <img src="/favicon.svg" alt="AniJunban Logo" className={styles['dashboard__brand-icon']} />
+            <span className={styles['dashboard__brand-text']}>AniJunban</span>
           </a>
 
           <div className={styles['dashboard__brand-divider']} aria-hidden="true" />

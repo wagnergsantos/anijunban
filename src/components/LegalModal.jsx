@@ -71,7 +71,7 @@ export default function LegalModal({ isOpen, onClose, initialTab = 'about' }) {
             className={`${styles.tabBtn} ${activeTab === 'about' ? styles.tabBtnActive : ''}`}
             onClick={() => setActiveTab('about')}
           >
-            {t('legal.aboutTab', 'Sobre o AniMatch')}
+            {t('legal.aboutTab', 'Sobre o AniJunban')}
           </button>
           <button
             type="button"

@@ -8,7 +8,7 @@ import { DEFAULT_SITE_URL, getSiteUrl } from './shared/siteConfig.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const siteUrlPlugin = (siteUrl) => ({
-  name: 'animatch-site-url',
+  name: 'anijunban-site-url',
   transformIndexHtml: {
     order: 'pre',
     handler(html) {
@@ -30,11 +30,11 @@ const siteUrlPlugin = (siteUrl) => ({
 });
 
 const swVersionPlugin = () => ({
-  name: 'animatch-sw-version',
+  name: 'anijunban-sw-version',
   writeBundle() {
     const swPath = resolve(__dirname, 'dist', 'sw.js');
     if (!fs.existsSync(swPath)) return;
-    const cacheName = `animatch-${Date.now()}`;
+    const cacheName = `anijunban-${Date.now()}`;
     const content = fs.readFileSync(swPath, 'utf-8');
     fs.writeFileSync(swPath, content.replace(/__CACHE_NAME__/g, cacheName), 'utf-8');
   },

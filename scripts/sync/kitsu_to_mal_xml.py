@@ -105,7 +105,7 @@ def batch_resolve_mal_ids_via_anilist(pending_items: list[dict], batch_size: int
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "AnimatchKitsuExporter/1.0",
+        "User-Agent": "AniJunbanKitsuExporter/1.0",
     }
     resolved: dict[str, str] = {}
 
@@ -175,7 +175,7 @@ def fetch_kitsu_library(
     """
     print(f"[*] Buscando usuário Kitsu '{username}'...")
     headers = {
-        "User-Agent": "AnimatchKitsuExporter/1.0",
+        "User-Agent": "AniJunbanKitsuExporter/1.0",
         "Accept": "application/vnd.api+json",
     }
     if kitsu_token:

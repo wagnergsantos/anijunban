@@ -45,7 +45,7 @@ describe('synopsisTranslator', () => {
       '/api/translate',
       expect.objectContaining({
         headers: expect.objectContaining({
-          'X-Requested-With': 'Animatch-Client',
+          'X-Requested-With': 'AniJunban-Client',
         }),
       })
     )

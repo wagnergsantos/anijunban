@@ -24,8 +24,8 @@ function formatParagraph(text) {
     (email) => `<a href="mailto:${email}">${email}</a>`
   )
   html = html.replace(
-    /github\.com\/wagnergsantos\/animatch\/issues/g,
-    '<a href="https://github.com/wagnergsantos/animatch/issues" target="_blank" rel="noopener noreferrer">github.com/wagnergsantos/animatch/issues</a>'
+    /github\.com\/wagnergsantos\/anijunban\/issues/g,
+    '<a href="https://github.com/wagnergsantos/anijunban/issues" target="_blank" rel="noopener noreferrer">github.com/wagnergsantos/anijunban/issues</a>'
   )
   html = html.replace(
     /myaccount\.google\.com\/permissions/g,
@@ -62,7 +62,7 @@ const LANG_CONFIGS = [
     localeKey: 'ja',
     comment: 'JA',
     links: {
-      about: 'AniMatchについて',
+      about: 'AniJunbanについて',
       privacy: 'プライバシーポリシー',
       terms: '利用規約',
       home: 'トップページ',
@@ -76,7 +76,7 @@ function buildFooter(pageType, links) {
   if (pageType !== 'privacy') items.push(`<a href="/privacidade.html">${links.privacy}</a>`)
   if (pageType !== 'terms') items.push(`<a href="/termos.html">${links.terms}</a>`)
   items.push(`<a href="/">${links.home}</a>`)
-  return `<p>© 2026 AniMatch • ${items.join(' • ')}</p>`
+  return `<p>© 2026 AniJunban • ${items.join(' • ')}</p>`
 }
 
 function renderSectionMainBlock(pageType, { code, localeKey, comment, links }) {
@@ -194,9 +194,9 @@ function wrapLegalDocument({ title, description, mains }) {
   <div class="container">
     <div class="top-bar">
       <a href="/" class="back-link">
-        <span data-lang="pt">← Voltar para o AniMatch</span>
-        <span data-lang="en">← Back to AniMatch</span>
-        <span data-lang="ja">← AniMatchへ戻る</span>
+        <span data-lang="pt">← Voltar para o AniJunban</span>
+        <span data-lang="en">← Back to AniJunban</span>
+        <span data-lang="ja">← AniJunbanへ戻る</span>
       </a>
       <nav class="lang-switch" aria-label="Idioma / Language">
         <button type="button" data-switch="pt" class="active" aria-pressed="true">PT-BR</button>
@@ -217,9 +217,9 @@ ${mains}
 export function generatePrivacyHtml() {
   const mains = LANG_CONFIGS.map((cfg) => renderSectionMainBlock('privacy', cfg)).join('\n\n')
   return wrapLegalDocument({
-    title: 'Política de Privacidade — AniMatch',
+    title: 'Política de Privacidade — AniJunban',
     description:
-      'Política de Privacidade do AniMatch: minimização de dados, armazenamento local no navegador e transparência sobre integrações.',
+      'Política de Privacidade do AniJunban: minimização de dados, armazenamento local no navegador e transparência sobre integrações.',
     mains,
   })
 }
@@ -227,9 +227,9 @@ export function generatePrivacyHtml() {
 export function generateTermsHtml() {
   const mains = LANG_CONFIGS.map((cfg) => renderSectionMainBlock('terms', cfg)).join('\n\n')
   return wrapLegalDocument({
-    title: 'Termos de Uso — AniMatch',
+    title: 'Termos de Uso — AniJunban',
     description:
-      'Termos de Uso do AniMatch: condições de serviço, vínculo opcional em nuvem, idade mínima e limitações.',
+      'Termos de Uso do AniJunban: condições de serviço, vínculo opcional em nuvem, idade mínima e limitações.',
     mains,
   })
 }
@@ -237,9 +237,9 @@ export function generateTermsHtml() {
 export function generateAboutHtml() {
   const mains = LANG_CONFIGS.map((cfg) => renderSectionMainBlock('about', cfg)).join('\n\n')
   return wrapLegalDocument({
-    title: 'Sobre o AniMatch — Recomendador Personalizado de Animes',
+    title: 'Sobre o AniJunban — Recomendador Personalizado de Animes',
     description:
-      'Conheça o AniMatch: ferramenta gratuita de análise de preferências e recomendação personalizada de animes com cálculo Bayesiano.',
+      'Conheça o AniJunban: ferramenta gratuita de análise de preferências e recomendação personalizada de animes com cálculo Bayesiano.',
     mains,
   })
 }

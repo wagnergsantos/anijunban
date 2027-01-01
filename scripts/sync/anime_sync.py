@@ -53,7 +53,7 @@ def _post_form(url: str, values: dict[str, str], timeout: int = 30) -> dict[str,
     req = urllib.request.Request(url, data=data, headers={
         "Content-Type": "application/x-www-form-urlencoded",
         "Accept": "application/json",
-        "User-Agent": "AnimatchSync/1.1",
+        "User-Agent": "AniJunbanSync/1.1",
     }, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as response:
@@ -93,7 +93,7 @@ def _dpapi_transform(data: bytes, decrypt: bool = False) -> bytes:
     if decrypt:
         ok = crypt32.CryptUnprotectData(ctypes.byref(source), None, None, None, None, 0, ctypes.byref(target))
     else:
-        ok = crypt32.CryptProtectData(ctypes.byref(source), "AnimatchSync tokens", None, None, None, 0, ctypes.byref(target))
+        ok = crypt32.CryptProtectData(ctypes.byref(source), "AniJunbanSync tokens", None, None, None, 0, ctypes.byref(target))
     if not ok:
         raise ctypes.WinError()
     try:
@@ -104,7 +104,7 @@ def _dpapi_transform(data: bytes, decrypt: bool = False) -> bytes:
 
 def _token_store_path() -> Path:
     base = os.environ.get("APPDATA") or str(Path.home())
-    folder = Path(base) / "AnimatchSync"
+    folder = Path(base) / "AniJunbanSync"
     folder.mkdir(parents=True, exist_ok=True)
     return folder / "tokens.dat"
 
@@ -288,7 +288,7 @@ def authenticate_mal() -> dict[str, Any]:
     }
     auth_url = "https://myanimelist.net/v1/oauth2/authorize?" + urllib.parse.urlencode(query)
     print("\n=== Autorizar MyAnimeList ===")
-    print("O navegador será aberto. Entre na sua conta MAL e autorize o Animatch Sync.")
+    print("O navegador será aberto. Entre na sua conta MAL e autorize o AniJunban Sync.")
     print(f"Callback cadastrado na aplicação: {redirect_uri}")
     webbrowser.open(auth_url)
     print("Aguardando retorno do MyAnimeList...")

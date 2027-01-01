@@ -1,4 +1,4 @@
-# Copilot Instructions — Estatísticas (AniMatch)
+# Copilot Instructions — Estatísticas (AniJunban)
 
 Autoridade: Este arquivo é a fonte de verdade para agentes automatizados e desenvolvedores sobre como as estatísticas devem ser calculadas e exibidas.
 

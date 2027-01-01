@@ -1,6 +1,6 @@
 /**
  * Gera public/og-image.jpg (1200x630, < 300 KB) a partir de um template HTML/CSS fiel
- * à identidade visual do AniMatch.
+ * à identidade visual do AniJunban.
  * Usa Playwright se instalado, ou fallback automático para Chrome/Edge headless.
  *
  * Uso: node scripts/generate-og-image.mjs
@@ -350,8 +350,8 @@ function buildHtml() {
 
     <div class="left">
       <div class="brand">
-        <img class="brand-logo" src="${logoUri}" alt="AniMatch" />
-        <div class="brand-name">Ani<span>Match</span></div>
+        <img class="brand-logo" src="${logoUri}" alt="AniJunban" />
+        <div class="brand-name">Ani<span>Junban</span></div>
       </div>
 
       <h1 class="headline">
@@ -503,7 +503,7 @@ async function renderWithSystemBrowser(html) {
     );
   }
 
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'animatch-og-'));
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'anijunban-og-'));
   const htmlPath = path.join(tmpDir, 'og.html');
   const profileDir = path.join(tmpDir, 'profile');
   fs.writeFileSync(htmlPath, html, 'utf8');

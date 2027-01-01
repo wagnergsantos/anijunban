@@ -1,6 +1,6 @@
-# Roadmap — Performance & Rendering Progressivo (AniMatch)
+# Roadmap — Performance & Rendering Progressivo (AniJunban)
 
-**Repositório:** wagnergsantos/animatch
+**Repositório:** wagnergsantos/anijunban
 **Atualizado em:** 12/12/2026 (baseline A0 concluído em `vite preview` — Gates G1 e G2 aprovados)
 **Status:** Fases A0, A1, A2, A4, B2 e B4 concluídas — **G1 (`A3`)** promovido para a **Janela pré-B1** em [roadmap_ordem_execucao.md](../roadmap_ordem_execucao.md); **G2 (`C1` Web Worker)** mantido na **Trilha C pós-lançamento**.
 
@@ -39,10 +39,10 @@ flowchart LR
 Em `npm run dev`, os logs `[perf] phase1: Xms` aparecem automaticamente no console.
 Em produção/auditoria:
 ```javascript
-localStorage.setItem('animatch_debug_perf', '1')
+localStorage.setItem('anijunban_debug_perf', '1')
 location.reload()
 ```
-No Chrome DevTools > **Performance** > trilha **Timings**: `animatch:phase1` e `animatch:phase2`.
+No Chrome DevTools > **Performance** > trilha **Timings**: `anijunban:phase1` e `anijunban:phase2`.
 
 ### Protocolo padronizado
 - **Perfil:** Chrome DevTools com **CPU Throttling 4x** + **Network Fast 4G**.

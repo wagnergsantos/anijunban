@@ -122,9 +122,9 @@ describe('idbCache', () => {
   })
 
   it('monta a chave padronizada por provedor via buildProviderCacheKey', () => {
-    expect(buildProviderCacheKey('anilist', 'WagUser')).toBe('animatch_cache_waguser')
-    expect(buildProviderCacheKey('kitsu', 'WagUser')).toBe('animatch_kitsu_cache_waguser')
-    expect(buildProviderCacheKey('mal', 'WagUser')).toBe('animatch_mal_cache_waguser')
+    expect(buildProviderCacheKey('anilist', 'WagUser')).toBe('anijunban_cache_waguser')
+    expect(buildProviderCacheKey('kitsu', 'WagUser')).toBe('anijunban_kitsu_cache_waguser')
+    expect(buildProviderCacheKey('mal', 'WagUser')).toBe('anijunban_mal_cache_waguser')
   })
 
   it('grava e lê dados frescos (< 6h) a partir do IndexedDB', async () => {
@@ -197,28 +197,28 @@ describe('idbCache', () => {
     expect(result.source).toBe('localStorage')
   })
 
-  it('limpa todas as entradas do IndexedDB e todas as chaves animatch_* do localStorage em clearAllLocalData', async () => {
+  it('limpa todas as entradas do IndexedDB e todas as chaves anijunban_* do localStorage em clearAllLocalData', async () => {
     const key1 = buildProviderCacheKey('anilist', 'user1')
     const key2 = buildProviderCacheKey('kitsu', 'user2')
     await writeIdbCache(key1, [{ id: 1 }])
     await writeIdbCache(key2, [{ id: 2 }])
-    localStorage.setItem('animatch_settings', '{"theme":"dark"}')
-    localStorage.setItem('animatch_recent_users', '["user1"]')
+    localStorage.setItem('anijunban_settings', '{"theme":"dark"}')
+    localStorage.setItem('anijunban_recent_users', '["user1"]')
     localStorage.setItem('other_app_key', 'keep_me')
 
     await clearAllLocalData()
 
     expect(await readIdbCache(key1)).toBeNull()
     expect(await readIdbCache(key2)).toBeNull()
-    expect(localStorage.getItem('animatch_settings')).toBeNull()
-    expect(localStorage.getItem('animatch_recent_users')).toBeNull()
+    expect(localStorage.getItem('anijunban_settings')).toBeNull()
+    expect(localStorage.getItem('anijunban_recent_users')).toBeNull()
     expect(localStorage.getItem('other_app_key')).toBe('keep_me')
   })
 
   it('limpa todas as caches do CacheStorage em clearAllLocalData quando disponivel', async () => {
     const deletedCaches = []
     const mockCaches = {
-      keys: vi.fn().mockResolvedValue(['animatch-v1', 'animatch-v2']),
+      keys: vi.fn().mockResolvedValue(['anijunban-v1', 'anijunban-v2']),
       delete: vi.fn().mockImplementation((name) => {
         deletedCaches.push(name)
         return Promise.resolve(true)
@@ -229,9 +229,9 @@ describe('idbCache', () => {
     try {
       await clearAllLocalData()
       expect(mockCaches.keys).toHaveBeenCalledTimes(1)
-      expect(mockCaches.delete).toHaveBeenCalledWith('animatch-v1')
-      expect(mockCaches.delete).toHaveBeenCalledWith('animatch-v2')
-      expect(deletedCaches).toEqual(['animatch-v1', 'animatch-v2'])
+      expect(mockCaches.delete).toHaveBeenCalledWith('anijunban-v1')
+      expect(mockCaches.delete).toHaveBeenCalledWith('anijunban-v2')
+      expect(deletedCaches).toEqual(['anijunban-v1', 'anijunban-v2'])
     } finally {
       vi.unstubAllGlobals()
     }

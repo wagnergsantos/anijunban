@@ -2,12 +2,12 @@
   <strong>English</strong> | <a href="./README.pt-BR.md">Português</a> | <a href="./README.ja.md">日本語</a>
 </p>
 
-# AniMatch
+# AniJunban
 
 <div align="center">
 
 ![Version](https://img.shields.io/badge/version-v0.9.0-F97316?style=flat)
-[![CI](https://img.shields.io/github/actions/workflow/status/wagnergsantos/animatch/ci.yml?branch=master&style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/wagnergsantos/animatch/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/wagnergsantos/anijunban/ci.yml?branch=master&style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/wagnergsantos/anijunban/actions/workflows/ci.yml)
 ![Providers](https://img.shields.io/badge/providers-AniList%20%7C%20Kitsu%20%7C%20MAL-2B3137?style=flat)
 ![UI Languages](https://img.shields.io/badge/UI-EN%20%7C%20PT--BR%20%7C%20JA-2B3137?style=flat)
 ![Platform](https://img.shields.io/badge/platform-Web%20SPA%20%7C%20PWA-2B3137?style=flat)
@@ -19,14 +19,14 @@
 ![Supabase Auth & RLS](https://img.shields.io/badge/Supabase-Auth%20%26%20RLS-20232A?style=flat&logo=supabase&logoColor=3ECF8E)
 ![Cloudflare Pages & Workers AI](https://img.shields.io/badge/Cloudflare-Pages%20%26%20Workers%20AI-20232A?style=flat&logo=cloudflarepages&logoColor=F38020)
 
-[![Open AniMatch](https://img.shields.io/badge/OPEN%20ANIMATCH-WEB%20APP-F97316?style=for-the-badge&logo=googlechrome&logoColor=white)](https://animatch-app.pages.dev)
-[![Issues & Ideas](https://img.shields.io/badge/ISSUES%20%26%20IDEAS-GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wagnergsantos/animatch/issues)
+[![Open AniJunban](https://img.shields.io/badge/OPEN%20ANIJUNBAN-WEB%20APP-F97316?style=for-the-badge&logo=googlechrome&logoColor=white)](https://animatch-app.pages.dev)
+[![Issues & Ideas](https://img.shields.io/badge/ISSUES%20%26%20IDEAS-GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wagnergsantos/anijunban/issues)
 
 </div>
 
 A web application for personalized anime recommendations and watch history analysis, integrating multiple providers (**AniList**, **Kitsu**, and **MyAnimeList**).
 
-AniMatch solves the classic "choice paralysis" problem of your list: **it analyzes your history of completed and rated titles to rank and point out exactly which anime from your *Plan to Watch / Planning* list you should watch next**.
+AniJunban solves the classic "choice paralysis" problem of your list: **it analyzes your history of completed and rated titles to rank and point out exactly which anime from your *Plan to Watch / Planning* list you should watch next**.
 
 The system uses **deterministic mathematical and statistical models** (such as Bayesian inference, frequency *lift* analysis, content similarity, and score ensembling) to predict titles that match your taste profile — with no black boxes or generative AI in ranking.
 
@@ -69,7 +69,7 @@ The system uses **deterministic mathematical and statistical models** (such as B
 
 ## How the Recommendation Engine Works
 
-Unlike generative AI or black-box approaches, AniMatch runs a transparent data analysis and statistics pipeline focused on ranking your watchlist:
+Unlike generative AI or black-box approaches, AniJunban runs a transparent data analysis and statistics pipeline focused on ranking your watchlist:
 
 ```
 [ Completed Titles & Scores ]         [ Planned List (Planning) ]
@@ -101,7 +101,7 @@ Unlike generative AI or black-box approaches, AniMatch runs a transparent data a
 
 > [!NOTE]
 > **Separation Between Statistical Engine and AI**:
-> The AniMatch recommendation engine is **100% deterministic and statistical** (weighted Bayesian inference, frequency lift, and MMR), with no LLM or generative AI involved in scoring or ranking. Generative AI (Cloudflare Workers AI with Llama 3, via `functions/api/translate.ts`) is used **strictly for on-demand translation of synopses from English to Brazilian Portuguese (`pt-BR`)**, active only when the interface is set to Portuguese. Although the **interface** is available in 3 languages (`pt-BR`, `en`, and `ja`), there is no automatic synopsis translation into English or Japanese — in those languages, the displayed synopsis is the original English provided by the APIs.
+> The AniJunban recommendation engine is **100% deterministic and statistical** (weighted Bayesian inference, frequency lift, and MMR), with no LLM or generative AI involved in scoring or ranking. Generative AI (Cloudflare Workers AI with Llama 3, via `functions/api/translate.ts`) is used **strictly for on-demand translation of synopses from English to Brazilian Portuguese (`pt-BR`)**, active only when the interface is set to Portuguese. Although the **interface** is available in 3 languages (`pt-BR`, `en`, and `ja`), there is no automatic synopsis translation into English or Japanese — in those languages, the displayed synopsis is the original English provided by the APIs.
 
 ---
 
@@ -116,8 +116,8 @@ Unlike generative AI or black-box approaches, AniMatch runs a transparent data a
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/wagnergsantos/animatch.git
-cd animatch
+git clone https://github.com/wagnergsantos/anijunban.git
+cd anijunban
 ```
 
 2. Install dependencies:

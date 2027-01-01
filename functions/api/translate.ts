@@ -81,8 +81,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     )
   }
 
-  // Permite chamada do cliente web oficial
-  if (requestedWith && requestedWith !== 'Animatch-Client') {
+  // Permite chamada do cliente web oficial (aceita nome legado durante transição)
+  const ALLOWED_CLIENT_HEADERS = new Set(['AniJunban-Client', 'Animatch-Client'])
+  if (requestedWith && !ALLOWED_CLIENT_HEADERS.has(requestedWith)) {
     return new Response(
       JSON.stringify({ error: 'Acesso negado: cliente inválido.' }),
       { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }

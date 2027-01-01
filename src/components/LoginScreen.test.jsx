@@ -96,7 +96,7 @@ describe('LoginScreen', () => {
     
     fireEvent.click(screen.getByRole('tab', { name: 'Kitsu' }))
     
-    expect(localStorage.getItem('animatch_provider')).toBe('kitsu')
+    expect(localStorage.getItem('anijunban_provider')).toBe('kitsu')
     
     fireEvent.change(screen.getByLabelText('Username do Kitsu'), {
       target: { value: 'testuser' },
@@ -107,7 +107,7 @@ describe('LoginScreen', () => {
   })
 
   it('restores provider from localStorage on mount', () => {
-    localStorage.setItem('animatch_provider', JSON.stringify('kitsu'))
+    localStorage.setItem('anijunban_provider', JSON.stringify('kitsu'))
     render(<LoginScreen onSubmit={() => {}} isLoading={false} error={null} />)
     
     const kitsuTab = screen.getByRole('tab', { name: 'Kitsu' })
@@ -246,7 +246,7 @@ describe('LoginScreen', () => {
 
     // tópicos do FAQ
     expect(screen.getByText(/O que significa o Match/i)).toBeInTheDocument()
-    expect(screen.getByText(/O AniMatch usa inteligência artificial\?/i)).toBeInTheDocument()
+    expect(screen.getByText(/O AniJunban usa inteligência artificial\?/i)).toBeInTheDocument()
     expect(screen.getByText(/Quais são os critérios dos selos/i)).toBeInTheDocument()
     expect(screen.getByText(/Como funcionam os modos Destaques/i)).toBeInTheDocument()
     expect(screen.getByText(/Como funciona a disponibilidade/i)).toBeInTheDocument()
@@ -270,7 +270,7 @@ describe('LoginScreen', () => {
 
     fireEvent.change(select, { target: { value: 'en' } })
     expect(onLanguageChange).toHaveBeenCalledWith('en')
-    expect(localStorage.getItem('animatch_lang')).toBe('en')
+    expect(localStorage.getItem('anijunban_lang')).toBe('en')
   })
 
   it('uses theme tokens without hardcoded oklch colors in LoginScreen.module.css FAQ and landing styles', () => {

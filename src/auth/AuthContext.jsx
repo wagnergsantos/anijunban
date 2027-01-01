@@ -12,7 +12,7 @@ import {
 } from './session'
 import { clearAllLocalData } from '../cache/idbCache.js'
 
-const PENDING_OAUTH_TERMS_KEY = 'animatch_pending_oauth_terms'
+const PENDING_OAUTH_TERMS_KEY = 'anijunban_pending_oauth_terms'
 
 async function syncPendingOAuthTerms(session) {
   const user = session?.user

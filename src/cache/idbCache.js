@@ -229,9 +229,9 @@ async function clearObjectStore(db, storeName) {
 }
 
 /**
- * Remove todos os dados locais do AniMatch:
- * - Limpa todas as entradas dos object stores (`anime_lists`, `recommendations`) no IndexedDB (`animatch_db`)
- * - Remove todas as chaves `animatch_*` do `localStorage`
+ * Remove todos os dados locais do AniJunban:
+ * - Limpa todas as entradas dos object stores (`anime_lists`, `recommendations`) no IndexedDB (`anijunban_db`)
+ * - Remove todas as chaves `anijunban_*` do `localStorage`
  *
  * @returns {Promise<void>}
  */
@@ -246,13 +246,13 @@ export async function clearAllLocalData() {
       if (typeof localStorage.length === 'number' && typeof localStorage.key === 'function') {
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i)
-          if (key && key.startsWith('animatch_')) {
+          if (key && key.startsWith('anijunban_')) {
             keysToRemove.push(key)
           }
         }
       }
       for (const key of Object.keys(localStorage)) {
-        if (key && key.startsWith('animatch_')) {
+        if (key && key.startsWith('anijunban_')) {
           keysToRemove.push(key)
         }
       }

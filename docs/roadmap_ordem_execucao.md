@@ -1,6 +1,6 @@
-# Roadmap Consolidado — Ordem de Execução (AniMatch)
+# Roadmap Consolidado — Ordem de Execução (AniJunban)
 
-**Repositório:** `wagnergsantos/animatch`
+**Repositório:** `wagnergsantos/anijunban`
 **Atualizado em:** 12/12/2026 (consolidação documental pós-Sprints 0–2)
 **Escopo:** Documento mestre de planejamento. Código pré-lançamento ✅ concluído; resta o **go-live** (B1 + fechamento da Sprint 3) e o **pós-lançamento** (Trilha C).
 

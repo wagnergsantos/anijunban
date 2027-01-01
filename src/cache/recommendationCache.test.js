@@ -117,8 +117,8 @@ describe('recommendationCache', () => {
   })
 
   it('gera hash FNV-1a 32-bit determinístico', () => {
-    expect(fnv1a32('animatch')).toBe(fnv1a32('animatch'))
-    expect(fnv1a32('animatch')).toMatch(/^[0-9a-f]{8}$/)
+    expect(fnv1a32('anijunban')).toBe(fnv1a32('anijunban'))
+    expect(fnv1a32('anijunban')).toMatch(/^[0-9a-f]{8}$/)
     expect(fnv1a32('a')).not.toBe(fnv1a32('b'))
   })
 

@@ -42,8 +42,8 @@ function parseCSV(content) {
 }
 
 // 1. Carregar biblioteca de animes assistidos
-const detailsPath = path.resolve('audit', 'animatch-details-Consolidado.csv')
-const recsPath = path.resolve('audit', 'animatch-recomendacoes-1795698324414.csv')
+const detailsPath = path.resolve('audit', 'anijunban-details-Consolidado.csv')
+const recsPath = path.resolve('audit', 'anijunban-recomendacoes-1795698324414.csv')
 
 if (!fs.existsSync(detailsPath) || !fs.existsSync(recsPath)) {
   console.error('Arquivos CSV necessários não encontrados em audit/.')

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { readCache, readStaleCache, writeCache, clearCache, DEFAULT_CACHE_TTL, fetchWithSingleFlight, clearInFlightRequests } from './apiCache.js'
 
-const INDEX_KEY = 'animatch_cache_index'
+const INDEX_KEY = 'anijunban_cache_index'
 
 beforeEach(() => {
   localStorage.clear()

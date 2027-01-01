@@ -1,14 +1,14 @@
 ---
 name: i18n-tools
 description: >
-  Auditoria, sincronização e adição de chaves de internacionalização (i18n) no projeto Animatch.
+  Auditoria, sincronização e adição de chaves de internacionalização (i18n) no projeto AniJunban.
   Use ao adicionar novos textos na UI, traduzir strings, verificar chaves faltantes ou sincronizar
   pt-BR, en e ja.
 ---
 
-# i18n Tools — Animatch
+# i18n Tools — AniJunban
 
-Guia de padronização e automação de internacionalização para o projeto **Animatch**.
+Guia de padronização e automação de internacionalização para o projeto **AniJunban**.
 
 ---
 

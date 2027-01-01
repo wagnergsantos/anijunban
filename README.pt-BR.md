@@ -5,12 +5,12 @@
 > [!NOTE]
 > A versão em inglês ([README.md](./README.md)) é a fonte principal e pode estar mais atualizada.
 
-# AniMatch
+# AniJunban
 
 <div align="center">
 
 ![Version](https://img.shields.io/badge/version-v0.9.0-F97316?style=flat)
-[![CI](https://img.shields.io/github/actions/workflow/status/wagnergsantos/animatch/ci.yml?branch=master&style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/wagnergsantos/animatch/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/wagnergsantos/anijunban/ci.yml?branch=master&style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/wagnergsantos/anijunban/actions/workflows/ci.yml)
 ![Providers](https://img.shields.io/badge/providers-AniList%20%7C%20Kitsu%20%7C%20MAL-2B3137?style=flat)
 ![UI Languages](https://img.shields.io/badge/UI-EN%20%7C%20PT--BR%20%7C%20JA-2B3137?style=flat)
 ![Platform](https://img.shields.io/badge/platform-Web%20SPA%20%7C%20PWA-2B3137?style=flat)
@@ -22,14 +22,14 @@
 ![Supabase Auth & RLS](https://img.shields.io/badge/Supabase-Auth%20%26%20RLS-20232A?style=flat&logo=supabase&logoColor=3ECF8E)
 ![Cloudflare Pages & Workers AI](https://img.shields.io/badge/Cloudflare-Pages%20%26%20Workers%20AI-20232A?style=flat&logo=cloudflarepages&logoColor=F38020)
 
-[![Abrir AniMatch](https://img.shields.io/badge/ABRIR%20ANIMATCH-WEB%20APP-F97316?style=for-the-badge&logo=googlechrome&logoColor=white)](https://animatch-app.pages.dev)
-[![Issues e Ideias](https://img.shields.io/badge/ISSUES%20%26%20IDEIAS-GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wagnergsantos/animatch/issues)
+[![Abrir AniJunban](https://img.shields.io/badge/ABRIR%20ANIJUNBAN-WEB%20APP-F97316?style=for-the-badge&logo=googlechrome&logoColor=white)](https://animatch-app.pages.dev)
+[![Issues e Ideias](https://img.shields.io/badge/ISSUES%20%26%20IDEIAS-GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wagnergsantos/anijunban/issues)
 
 </div>
 
 Uma aplicação web para recomendação personalizada e análise de histórico de animes, integrando múltiplos provedores (**AniList**, **Kitsu** e **MyAnimeList**). 
 
-O AniMatch resolve o clássico dilema da "paralisia de escolha" da sua lista: **ele analisa o seu histórico de obras concluídas e avaliadas para classificar e indicar exatamente qual anime da sua lista de planejados (*Plan to Watch / Planning*) você deve assistir a seguir**.
+O AniJunban resolve o clássico dilema da "paralisia de escolha" da sua lista: **ele analisa o seu histórico de obras concluídas e avaliadas para classificar e indicar exatamente qual anime da sua lista de planejados (*Plan to Watch / Planning*) você deve assistir a seguir**.
 
 O sistema utiliza **modelos matemáticos e estatísticos determinísticos** (como inferência Bayesiana, análise de *lift* de frequência, similaridade de conteúdo e ensemble de scores) para prever títulos que combinam com seu perfil de gosto — sem uso de caixas-pretas ou inteligência artificial generativa.
 
@@ -72,7 +72,7 @@ O sistema utiliza **modelos matemáticos e estatísticos determinísticos** (com
 
 ## Como o Motor de Recomendação Funciona
 
-Ao contrário de abordagens com IA generativa ou modelos de caixa-preta, o AniMatch opera com um pipeline transparente de análise de dados e estatística focado em ranquear sua lista de interesse:
+Ao contrário de abordagens com IA generativa ou modelos de caixa-preta, o AniJunban opera com um pipeline transparente de análise de dados e estatística focado em ranquear sua lista de interesse:
 
 ```
 [ Obras Concluídas & Notas ]          [ Lista de Planejados (Planning) ]
@@ -104,7 +104,7 @@ Ao contrário de abordagens com IA generativa ou modelos de caixa-preta, o AniMa
 
 > [!NOTE]
 > **Separação entre Motor Estatístico e IA**:
-> O motor de recomendação do AniMatch é **100% determinístico e estatístico** (inferência bayesiana ponderada, lift de frequência e MMR), sem qualquer uso de LLM ou IA generativa no cálculo de notas e ranqueamento. A IA generativa (Cloudflare Workers AI com Llama 3, via `functions/api/translate.ts`) é empregada **estritamente na camada de tradução sob demanda de sinopses do inglês para o português brasileiro (`pt-BR`)**, ativa somente quando a interface está em português. Embora a **interface** esteja disponível em 3 idiomas (`pt-BR`, `en` e `ja`), não há tradução automática de sinopses para inglês ou japonês — nesses idiomas, a sinopse exibida é a original em inglês fornecida pelas APIs.
+> O motor de recomendação do AniJunban é **100% determinístico e estatístico** (inferência bayesiana ponderada, lift de frequência e MMR), sem qualquer uso de LLM ou IA generativa no cálculo de notas e ranqueamento. A IA generativa (Cloudflare Workers AI com Llama 3, via `functions/api/translate.ts`) é empregada **estritamente na camada de tradução sob demanda de sinopses do inglês para o português brasileiro (`pt-BR`)**, ativa somente quando a interface está em português. Embora a **interface** esteja disponível em 3 idiomas (`pt-BR`, `en` e `ja`), não há tradução automática de sinopses para inglês ou japonês — nesses idiomas, a sinopse exibida é a original em inglês fornecida pelas APIs.
 
 ---
 
@@ -119,8 +119,8 @@ Ao contrário de abordagens com IA generativa ou modelos de caixa-preta, o AniMa
 
 1. Clone o repositório:
 ```bash
-git clone https://github.com/wagnergsantos/animatch.git
-cd animatch
+git clone https://github.com/wagnergsantos/anijunban.git
+cd anijunban
 ```
 
 2. Instale as dependências:

@@ -2,13 +2,13 @@
 name: supabase-ops
 description: >
   Gestão, desenvolvimento local, migrações SQL e políticas RLS
-  do Supabase no projeto Animatch. Use quando criar ou alterar tabelas, políticas de segurança
+  do Supabase no projeto AniJunban. Use quando criar ou alterar tabelas, políticas de segurança
   ou gerenciar o banco localmente.
 ---
 
-# Supabase Ops — Animatch
+# Supabase Ops — AniJunban
 
-Guia operacional para agentes atuando na camada de banco de dados e autenticação do Supabase no projeto **Animatch**. Funções serverless (proxy MAL e tradução de sinopses) ficam na Cloudflare Pages em `functions/api/`.
+Guia operacional para agentes atuando na camada de banco de dados e autenticação do Supabase no projeto **AniJunban**. Funções serverless (proxy MAL e tradução de sinopses) ficam na Cloudflare Pages em `functions/api/`.
 
 ---
 

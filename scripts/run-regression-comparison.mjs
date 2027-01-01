@@ -54,8 +54,8 @@ function calculateSpearman(arr1, arr2) {
   return 1 - (6 * d2Sum) / (n * (n * n - 1))
 }
 
-const detailsPath = path.resolve('audit', 'animatch-details-Consolidado.csv')
-const recsPath = path.resolve('audit', 'animatch-recomendacoes-1795698324414.csv')
+const detailsPath = path.resolve('audit', 'anijunban-details-Consolidado.csv')
+const recsPath = path.resolve('audit', 'anijunban-recomendacoes-1795698324414.csv')
 
 const detailsRows = parseCSV(fs.readFileSync(detailsPath, 'utf8'))
 const recsRows = parseCSV(fs.readFileSync(recsPath, 'utf8'))

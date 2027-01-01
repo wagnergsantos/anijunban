@@ -40,7 +40,7 @@ function createMockFetch(origin, overrides = {}) {
       return makeResponse(`<urlset><url><loc>${origin}/</loc></url></urlset>`)
     }
     if (pathname === '/sw.js') {
-      return makeResponse(`const CACHE_NAME = 'animatch-123456'`, {
+      return makeResponse(`const CACHE_NAME = 'anijunban-123456'`, {
         headers: { 'cache-control': 'no-cache' },
       })
     }
@@ -51,14 +51,14 @@ function createMockFetch(origin, overrides = {}) {
 describe('smoke-prod', () => {
   it('parseCliArgs extrai URL e flags corretamente', () => {
     const parsed = parseCliArgs([
-      'https://animatch.example/',
+      'https://anijunban.example/',
       '--skip-headers',
       '--check-waf',
       '--waf-requests=40',
       '--timeout=5000',
     ])
     expect(parsed).toEqual({
-      url: 'https://animatch.example/',
+      url: 'https://anijunban.example/',
       skipHeaders: true,
       checkWaf: true,
       wafRequests: 40,
@@ -67,7 +67,7 @@ describe('smoke-prod', () => {
   })
 
   it('aprova domínio próprio completo (rotas, headers, SW e domínio)', async () => {
-    const origin = 'https://animatch.example'
+    const origin = 'https://anijunban.example'
     const report = await runSmoke(origin, {
       fetchImpl: createMockFetch(origin),
     })
@@ -78,7 +78,7 @@ describe('smoke-prod', () => {
   })
 
   it('falha quando domínio próprio ainda contém referência residual a pages.dev ou header faltando', async () => {
-    const origin = 'https://animatch.example'
+    const origin = 'https://anijunban.example'
     const report = await runSmoke(origin, {
       fetchImpl: createMockFetch(origin, {
         '/': () =>
@@ -97,7 +97,7 @@ describe('smoke-prod', () => {
   })
 
   it('valida WAF Rate Limiting com --check-waf quando recebe HTTP 429', async () => {
-    const origin = 'https://animatch.example'
+    const origin = 'https://anijunban.example'
     let calls = 0
     const report = await runSmoke(origin, {
       checkWaf: true,
@@ -118,7 +118,7 @@ describe('smoke-prod', () => {
   })
 
   it('falha --check-waf quando nenhuma requisição retorna 429', async () => {
-    const origin = 'https://animatch.example'
+    const origin = 'https://anijunban.example'
     const report = await runSmoke(origin, {
       checkWaf: true,
       wafRequests: 5,

@@ -162,7 +162,7 @@ def log(ctx: SyncContext, message: str, level: str = "info") -> None:
 
 def http_get(url: str, headers: dict[str, str] | None = None, ctx: SyncContext | None = None) -> Any:
     headers = dict(headers or {})
-    headers.setdefault("User-Agent", "AnimatchSync/1.0")
+    headers.setdefault("User-Agent", "AniJunbanSync/1.0")
     headers.setdefault("Accept", "application/json")
     req = urllib.request.Request(url, headers=headers)
     last_error: Exception | None = None
@@ -191,7 +191,7 @@ def http_get(url: str, headers: dict[str, str] | None = None, ctx: SyncContext |
 
 def http_post_json(url: str, payload: dict[str, Any], headers: dict[str, str] | None = None, ctx: SyncContext | None = None) -> Any:
     headers = dict(headers or {})
-    headers.setdefault("User-Agent", "AnimatchSync/1.0")
+    headers.setdefault("User-Agent", "AniJunbanSync/1.0")
     headers["Content-Type"] = "application/json"
     data = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers=headers, method="POST")
@@ -252,7 +252,7 @@ def fetch_anilist(username: str, ctx: SyncContext) -> list[AnimeEntry]:
     req = urllib.request.Request(
         url,
         data=payload,
-        headers={"Content-Type": "application/json", "User-Agent": "AnimatchSync/1.0"},
+        headers={"Content-Type": "application/json", "User-Agent": "AniJunbanSync/1.0"},
         method="POST",
     )
     try:
@@ -360,7 +360,7 @@ def fetch_mal(username: str, ctx: SyncContext) -> list[AnimeEntry]:
 
 def resolve_kitsu_user_id(username: str, kitsu_token: str, ctx: SyncContext) -> str:
     """Resolve o slug/nome informado para o ID numérico exigido nas relações JSON:API."""
-    headers = {"User-Agent": "AnimatchSync/1.1", "Accept": "application/vnd.api+json"}
+    headers = {"User-Agent": "AniJunbanSync/1.1", "Accept": "application/vnd.api+json"}
     if kitsu_token:
         headers["Authorization"] = f"Bearer {kitsu_token}"
     url = f"https://kitsu.io/api/edge/users?filter[name]={urllib.parse.quote(username)}"
@@ -374,7 +374,7 @@ def resolve_kitsu_user_id(username: str, kitsu_token: str, ctx: SyncContext) -> 
 def fetch_kitsu(username: str, kitsu_token: str = "", ctx: SyncContext | None = None) -> list[AnimeEntry]:
     ctx = ctx or SyncContext()
     log(ctx, f"Buscando Kitsu para '{username}'...")
-    headers = {"User-Agent": "AnimatchSync/1.0", "Accept": "application/vnd.api+json"}
+    headers = {"User-Agent": "AniJunbanSync/1.0", "Accept": "application/vnd.api+json"}
     if kitsu_token:
         headers["Authorization"] = f"Bearer {kitsu_token}"
 
@@ -487,14 +487,14 @@ def fetch_simkl(username: str, simkl_token: str, ctx: SyncContext) -> list[Anime
 
     params = urllib.parse.urlencode({
         "client_id": client_id,
-        "app-name": "animatch-sync",
+        "app-name": "anijunban-sync",
         "app-version": "1.1",
         "extended": "ids_only",
     })
     url = f"https://api.simkl.com/sync/all-items?{params}"
     headers = {
         "Authorization": f"Bearer {simkl_token}",
-        "User-Agent": "AnimatchSync/1.1",
+        "User-Agent": "AniJunbanSync/1.1",
         "Accept": "application/json",
     }
     log(ctx, f"Buscando biblioteca Simkl para '{username}'...")
@@ -614,7 +614,7 @@ def build_mal_xml(entries: list[AnimeEntry], mal_user_id: str = "0", mal_usernam
     lines = [
         '<?xml version="1.0" encoding="UTF-8" ?>',
         "\t\t<!--",
-        "\t\t Created by Animatch Sync",
+        "\t\t Created by AniJunban Sync",
         "\t\t-->",
         "\t\t",
         "\t\t<myanimelist>",
@@ -796,7 +796,7 @@ def write_to_anilist_api(entries: list[AnimeEntry], anilist_token: str, ctx: Syn
         "Authorization": f"Bearer {anilist_token}",
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "AnimatchSync/1.0",
+        "User-Agent": "AniJunbanSync/1.0",
     }
 
     # Status do AniList (MediaListStatus)
@@ -896,12 +896,12 @@ def write_to_simkl_api(entries: list[AnimeEntry], simkl_token: str, ctx: SyncCon
     }
     headers = {
         "Authorization": f"Bearer {simkl_token}",
-        "User-Agent": "AnimatchSync/1.1",
+        "User-Agent": "AniJunbanSync/1.1",
         "Accept": "application/json",
         "Content-Type": "application/json",
     }
     endpoint = "https://api.simkl.com/sync/history?" + urllib.parse.urlencode({
-        "client_id": client_id, "app-name": "animatch-sync", "app-version": "1.1",
+        "client_id": client_id, "app-name": "anijunban-sync", "app-version": "1.1",
         "skip_auto_watching": "yes",
     })
 

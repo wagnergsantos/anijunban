@@ -45,7 +45,7 @@ describe('SettingsPage', () => {
   it('renders all 5 main settings sections and does not render legal section', () => {
     render(<SettingsPage {...defaultProps} />)
 
-    expect(screen.getByRole('heading', { name: /Conta.*Sincronização|Conta AniMatch/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Conta.*Sincronização|Conta AniJunban/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /Contas Vinculadas/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /Streaming.*Assinaturas/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /Preferências de Interface|Interface/i })).toBeInTheDocument()

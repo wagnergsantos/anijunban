@@ -1,5 +1,5 @@
 /**
- * Ícones vetoriais de linha para os badges do AniMatch
+ * Ícones vetoriais de linha para os badges do AniJunban
  * Mantém consistência visual entre Landing Page e Tela de Recomendações
  */
 export default function BadgeIcon({ type, className = '', size = 14 }) {

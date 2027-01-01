@@ -6,7 +6,7 @@
  *
  * Resolve dois problemas do pré-spec original:
  * - A6 (duplicação): um só lugar implementa o padrão, os providers só chamam.
- * - A1 (crescimento sem limite): um índice (`animatch_cache_index`) guarda
+ * - A1 (crescimento sem limite): um índice (`anijunban_cache_index`) guarda
  *   no máximo `MAX_CACHED_USERS` chaves; ao exceder, remove a mais antiga
  *   (LRU) antes de gravar a nova, em vez de acumular para sempre.
  */
@@ -98,7 +98,7 @@ function forgetIndex(cacheKey) {
 
 /**
  * @param {string} cacheKey - chave completa já montada pelo provider (ex.:
- *   `animatch_kitsu_cache_${username}`).
+ *   `anijunban_kitsu_cache_${username}`).
  * @param {number} [ttlMs=DEFAULT_CACHE_TTL]
  * @returns {unknown|null} o valor cacheado dentro do TTL, ou `null` (miss).
  */
@@ -158,7 +158,7 @@ export function clearCache(cacheKey) {
   forgetIndex(cacheKey)
 }
 
-/** Limpa todas as chaves rastreadas no índice de cache e chaves `animatch_*` do `localStorage`. */
+/** Limpa todas as chaves rastreadas no índice de cache e chaves `anijunban_*` do `localStorage`. */
 export function clearAllApiCache() {
   clearInFlightRequests()
   try {

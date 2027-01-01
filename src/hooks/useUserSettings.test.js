@@ -98,7 +98,7 @@ describe('useUserSettings', () => {
       window.matchMedia = origMatchMedia
     })
 
-    it('gives precedence to animatch_theme for visitors who only have legacy mirror saved', () => {
+    it('gives precedence to anijunban_theme for visitors who only have legacy mirror saved', () => {
       window.localStorage.setItem(STORAGE_KEYS.THEME, 'light')
       window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ theme: 'dark' }))
 

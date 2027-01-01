@@ -111,9 +111,9 @@ describe('public/legal-lang.js runtime behavior', () => {
     vi.restoreAllMocks()
   })
 
-  it('prefers animatch_lang over legacy animatch_language and normalizes pt-BR <-> pt', () => {
-    window.localStorage.setItem('animatch_lang', 'en')
-    window.localStorage.setItem('animatch_language', 'ja')
+  it('prefers anijunban_lang over legacy anijunban_language and normalizes pt-BR <-> pt', () => {
+    window.localStorage.setItem('anijunban_lang', 'en')
+    window.localStorage.setItem('anijunban_language', 'ja')
 
     runScript()
 
@@ -121,21 +121,21 @@ describe('public/legal-lang.js runtime behavior', () => {
     expect(document.documentElement.lang).toBe('en')
     expect(document.querySelector('[data-switch="en"]').getAttribute('aria-pressed')).toBe('true')
     expect(document.querySelector('[data-switch="pt"]').getAttribute('aria-pressed')).toBe('false')
-    expect(window.localStorage.getItem('animatch_lang')).toBe('en')
+    expect(window.localStorage.getItem('anijunban_lang')).toBe('en')
   })
 
-  it('falls back to legacy animatch_language and migrates canonical value to animatch_lang', () => {
-    window.localStorage.setItem('animatch_language', 'ja')
+  it('falls back to legacy anijunban_language and migrates canonical value to anijunban_lang', () => {
+    window.localStorage.setItem('anijunban_language', 'ja')
 
     runScript()
 
     expect(document.body.className).toBe('lang-ja')
     expect(document.documentElement.lang).toBe('ja')
-    expect(window.localStorage.getItem('animatch_lang')).toBe('ja')
+    expect(window.localStorage.getItem('anijunban_lang')).toBe('ja')
   })
 
   it('switches language on button click and persists canonical pt-BR when PT-BR is selected', () => {
-    window.localStorage.setItem('animatch_lang', 'en')
+    window.localStorage.setItem('anijunban_lang', 'en')
     runScript()
 
     document.querySelector('[data-switch="pt"]').click()
@@ -144,7 +144,7 @@ describe('public/legal-lang.js runtime behavior', () => {
     expect(document.documentElement.lang).toBe('pt-BR')
     expect(document.querySelector('[data-switch="pt"]').getAttribute('aria-pressed')).toBe('true')
     expect(document.querySelector('[data-switch="en"]').getAttribute('aria-pressed')).toBe('false')
-    expect(window.localStorage.getItem('animatch_lang')).toBe('pt-BR')
+    expect(window.localStorage.getItem('anijunban_lang')).toBe('pt-BR')
   })
 
   it('does not throw when localStorage.getItem or setItem throws SecurityError', () => {

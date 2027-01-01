@@ -1,4 +1,4 @@
-# Copilot Instructions - Animatch
+# Copilot Instructions - AniJunban
 
 ## Diretrizes de Execução e Performance (Fast Track)
 
@@ -15,7 +15,7 @@
 - **REGRA**: Utilize planejamento detalhado e decomposição em etapas.
 
 ### 2. Gestão de Tarefas e Backlog (GitHub Issues & gh CLI)
-- **Fonte de Verdade**: As tarefas, backlog e bugs são gerenciados via **GitHub Issues** no repositório `wagnergsantos/animatch`.
+- **Fonte de Verdade**: As tarefas, backlog e bugs são gerenciados via **GitHub Issues** no repositório `wagnergsantos/anijunban`.
 - **Ferramenta**: Utilize a **GitHub CLI (`gh`)** para interagir com o repositório:
   - Listar tarefas: `gh issue list`
   - Criar tarefas/bugs: `gh issue create`

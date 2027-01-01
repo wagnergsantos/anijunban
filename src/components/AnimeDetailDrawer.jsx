@@ -582,7 +582,7 @@ export default function AnimeDetailDrawer({
               )}
             </div>
             <div className={styles['stream-disclaimer']}>
-              {t('drawer.streamDisclaimer', 'Indicação de disponibilidade regional. O AniMatch lê sua lista planejada e não altera o provedor externo.')}
+              {t('drawer.streamDisclaimer', 'Indicação de disponibilidade regional. O AniJunban lê sua lista planejada e não altera o provedor externo.')}
             </div>
           </div>
         )}

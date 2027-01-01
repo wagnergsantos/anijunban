@@ -1,11 +1,11 @@
 /**
  * synopsisTranslator.js
- * Serviço de tradução de sinopses para o Animatch.
+ * Serviço de tradução de sinopses para o AniJunban.
  * Consome a Cloudflare Function /api/translate com cache em memória e localStorage.
  */
 
 const memoryCache = new Map()
-const STORAGE_PREFIX = 'animatch_synopsis_'
+const STORAGE_PREFIX = 'anijunban_synopsis_'
 
 /**
  * Gera uma chave única para o cache de tradução baseada no id ou texto e idioma.
@@ -108,7 +108,7 @@ export async function translateSynopsis(text, options = {}) {
 
   const requestHeaders = {
     'Content-Type': 'application/json',
-    'X-Requested-With': 'Animatch-Client',
+    'X-Requested-With': 'AniJunban-Client',
   }
 
   const response = await fetch('/api/translate', {

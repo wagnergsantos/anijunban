@@ -1,4 +1,4 @@
-# Roadmap de Melhorias Técnicas: Animatch Web
+# Roadmap de Melhorias Técnicas: AniJunban Web
 
 > **Status (12/12/2026):** Sprint A ✅ concluída; `SE 4.3` ✅ (Sprint 1). Restam apenas itens ⏸️ suspensos (`1.5` decaimento temporal, `5.1` Genre Mixer) e `4.2` parcial — nenhum agendado. Documento serve como referência do motor atual.
 

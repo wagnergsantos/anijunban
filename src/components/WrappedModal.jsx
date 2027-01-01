@@ -63,7 +63,7 @@ export default function WrappedModal({
       noRecs: t('wrapped.noRecs', 'Adicione animes ao Planning para ver recomendações.'),
       footer: t(
         'wrapped.footer',
-        'Gerado por AniMatch • Descubra o que assistir baseado no seu gosto real'
+        'Gerado por AniJunban • Descubra o que assistir baseado no seu gosto real'
       ),
       matchLabel: t('labels.match', 'Match'),
     }),
@@ -86,7 +86,7 @@ export default function WrappedModal({
     setIsDownloading(true)
     try {
       const safeName = (username || 'user').toLowerCase().replace(/[^a-z0-9_-]/g, '-')
-      await downloadWrappedPng(canvasRef.current, `animatch-wrapped-${safeName}.png`)
+      await downloadWrappedPng(canvasRef.current, `anijunban-wrapped-${safeName}.png`)
     } catch {
       // Fallback silent
     } finally {
@@ -140,7 +140,7 @@ export default function WrappedModal({
         <header className={styles.header}>
           <div>
             <h2 id="wrapped-modal-title" className={styles.title}>
-              {t('wrapped.modalTitle', 'Seu AniMatch Wrapped')}
+              {t('wrapped.modalTitle', 'Seu AniJunban Wrapped')}
             </h2>
             <p className={styles.subtitle}>
               {t(
@@ -167,10 +167,10 @@ export default function WrappedModal({
             className={styles.canvasPreview}
             role="img"
             aria-label={t('wrapped.canvasAriaLabel', {
-              username: username || 'AniMatch',
+              username: username || 'AniJunban',
               completed: wrappedData?.metrics?.completedCount ?? 0,
               episodes: wrappedData?.metrics?.totalEpisodes ?? 0,
-              defaultValue: `Card resumo AniMatch Wrapped de ${username || 'usuário'}: ${wrappedData?.metrics?.completedCount ?? 0} animes concluídos e ${wrappedData?.metrics?.totalEpisodes ?? 0} episódios.`,
+              defaultValue: `Card resumo AniJunban Wrapped de ${username || 'usuário'}: ${wrappedData?.metrics?.completedCount ?? 0} animes concluídos e ${wrappedData?.metrics?.totalEpisodes ?? 0} episódios.`,
             })}
           />
         </div>

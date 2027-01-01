@@ -22,7 +22,7 @@ export default function ExportSnapshotButton({
       episodes: d.episodes,
       status: d.status,
     }))
-    downloadCSV(`animatch-details-${user || 'snapshot'}.csv`, rows, headers)
+    downloadCSV(`anijunban-details-${user || 'snapshot'}.csv`, rows, headers)
   }
 
   const handleExportJSON = () => {
@@ -31,7 +31,7 @@ export default function ExportSnapshotButton({
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `animatch-snapshot-${user || 'snapshot'}.json`
+    a.download = `anijunban-snapshot-${user || 'snapshot'}.json`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
