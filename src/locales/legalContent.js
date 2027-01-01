@@ -39,7 +39,7 @@ export const legalContent = {
         {
           title: '1. Responsável pelo tratamento',
           paragraphs: [
-            'O responsável pelo AniJunban e pelo tratamento de dados no âmbito do serviço é: Controlador: Wagner Santos. Canal para solicitações de privacidade e proteção de dados: animatch@duck.com ou github.com/wagnergsantos/anijunban/issues.',
+            'O responsável pelo AniJunban e pelo tratamento de dados no âmbito do serviço é: Controlador: Wagner Santos. Canal para solicitações de privacidade e proteção de dados: anijunban@duck.com ou github.com/wagnergsantos/anijunban/issues.',
             'Para solicitações que envolvam dados pessoais, recomenda-se utilizar o e-mail indicado acima para evitar a exposição de informações em espaços públicos.',
           ],
         },
@@ -216,7 +216,7 @@ export const legalContent = {
         {
           title: '1. Data Controller',
           paragraphs: [
-            'The controller responsible for personal data processing within AniJunban is Wagner Santos. Privacy contact: animatch@duck.com or github.com/wagnergsantos/anijunban/issues.',
+            'The controller responsible for personal data processing within AniJunban is Wagner Santos. Privacy contact: anijunban@duck.com or github.com/wagnergsantos/anijunban/issues.',
             'For requests involving personal data, please contact us via email to avoid posting sensitive details in public repositories.',
           ],
         },
@@ -392,7 +392,7 @@ export const legalContent = {
         {
           title: '1. データ管理者',
           paragraphs: [
-            'AniJunbanのデータ管理責任者：Wagner Santos。プライバシーに関するお問い合わせ窓口：animatch@duck.com または github.com/wagnergsantos/anijunban/issues。',
+            'AniJunbanのデータ管理責任者：Wagner Santos。プライバシーに関するお問い合わせ窓口：anijunban@duck.com または github.com/wagnergsantos/anijunban/issues。',
             '個人情報を含むお問い合わせは、公開リポジトリでの情報露出を避けるため、上記メールアドレス宛にお願いいたします。',
           ],
         },
