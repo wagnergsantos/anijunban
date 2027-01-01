@@ -22,7 +22,7 @@
 ![Supabase Auth & RLS](https://img.shields.io/badge/Supabase-Auth%20%26%20RLS-20232A?style=flat&logo=supabase&logoColor=3ECF8E)
 ![Cloudflare Pages & Workers AI](https://img.shields.io/badge/Cloudflare-Pages%20%26%20Workers%20AI-20232A?style=flat&logo=cloudflarepages&logoColor=F38020)
 
-[![Abrir AniJunban](https://img.shields.io/badge/ABRIR%20ANIJUNBAN-WEB%20APP-F97316?style=for-the-badge&logo=googlechrome&logoColor=white)](https://animatch-app.pages.dev)
+[![Abrir AniJunban](https://img.shields.io/badge/ABRIR%20ANIJUNBAN-WEB%20APP-F97316?style=for-the-badge&logo=googlechrome&logoColor=white)](https://anijunban.pages.dev)
 [![Issues e Ideias](https://img.shields.io/badge/ISSUES%20%26%20IDEIAS-GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wagnergsantos/anijunban/issues)
 
 </div>

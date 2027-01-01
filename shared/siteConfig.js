@@ -1,4 +1,4 @@
-export const DEFAULT_SITE_URL = 'https://animatch-app.pages.dev'
+export const DEFAULT_SITE_URL = 'https://anijunban.pages.dev'
 export const ADDITIONAL_DEFAULT_ORIGINS = Object.freeze([
   'https://anijunban.com',
   'https://www.anijunban.com',
