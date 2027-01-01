@@ -312,7 +312,7 @@ export default function SettingsPage({
         {!user ? (
           <div className={styles['settings-page__auth-banner']}>
             <div className={styles['settings-page__auth-info']}>
-              <span className={styles['settings-page__auth-title']}>{t('auth.account', { defaultValue: 'Conta AniMatch' })}</span>
+              <span className={styles['settings-page__auth-title']}>{t('auth.account', { defaultValue: 'Conta AniJunban' })}</span>
               <span className={styles['settings-page__auth-desc']}>
                 {t('auth.sync_desc', { defaultValue: 'Sincronize suas preferências e contas vinculadas na nuvem.' })}
               </span>
@@ -765,7 +765,7 @@ export default function SettingsPage({
                   {t('settings.deleteCloudAccount', { defaultValue: 'Excluir minha conta e dados da nuvem' })}
                 </span>
                 <span className={styles['settings-page__danger-desc']}>
-                  {t('settings.deleteCloudAccountDesc', { defaultValue: 'Exclui permanentemente sua conta no AniMatch, preferências sincronizadas e dados na nuvem. Suas contas nos provedores externos não são modificadas.' })}
+                  {t('settings.deleteCloudAccountDesc', { defaultValue: 'Exclui permanentemente sua conta no AniJunban, preferências sincronizadas e dados na nuvem. Suas contas nos provedores externos não são modificadas.' })}
                 </span>
               </div>
               {!confirmingDeleteAccount && (

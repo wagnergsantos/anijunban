@@ -1,16 +1,16 @@
 export const legalContent = {
   'pt-BR': {
     about: {
-      title: 'Sobre o AniMatch',
+      title: 'Sobre o AniJunban',
       sections: [
         {
-          title: '1. O que é o AniMatch',
+          title: '1. O que é o AniJunban',
           paragraphs: [
-            'O AniMatch é uma ferramenta independente, gratuita e sem fins comerciais, desenvolvida para analisar preferências pessoais e oferecer recomendações personalizadas de animes.',
+            'O AniJunban é uma ferramenta independente, gratuita e sem fins comerciais, desenvolvida para analisar preferências pessoais e oferecer recomendações personalizadas de animes.',
             'A ferramenta consulta listas públicas disponibilizadas pelos próprios usuários em plataformas compatíveis, como AniList, Kitsu e MyAnimeList.',
-            'A partir dessas informações, o AniMatch analisa os animes concluídos ou em andamento, as avaliações pessoais atribuídas pelo usuário e as avaliações da comunidade. Com esses dados, calcula indicadores de afinidade por gêneros e outras características, como formato e país de origem.',
+            'A partir dessas informações, o AniJunban analisa os animes concluídos ou em andamento, as avaliações pessoais atribuídas pelo usuário e as avaliações da comunidade. Com esses dados, calcula indicadores de afinidade por gêneros e outras características, como formato e país de origem.',
             'Esses indicadores são utilizados para organizar e ordenar a lista de animes que o usuário deseja assistir (Plan to Watch), sugerindo títulos que apresentam maior compatibilidade com suas preferências.',
-            'O AniMatch não é uma plataforma de streaming, não hospeda episódios, não administra as listas originais dos usuários e não altera os dados nas plataformas de origem.',
+            'O AniJunban não é uma plataforma de streaming, não hospeda episódios, não administra as listas originais dos usuários e não altera os dados nas plataformas de origem.',
           ],
         },
         {
@@ -18,15 +18,15 @@ export const legalContent = {
           paragraphs: [
             'As informações sobre animes são obtidas por meio de APIs e serviços disponibilizados por plataformas de terceiros, incluindo AniList, Kitsu e MyAnimeList.',
             'Essas informações podem incluir identificadores, títulos, gêneros, formatos, quantidade de episódios, avaliações da comunidade e referências a imagens e serviços de streaming.',
-            'O AniMatch não reivindica propriedade sobre os títulos, personagens, marcas, imagens, obras ou demais conteúdos pertencentes a terceiros. Os direitos autorais e demais direitos de propriedade intelectual permanecem com seus respectivos titulares.',
-            'O AniMatch não armazena arquivos de imagens de capas nem textos de sinopses em seu banco de dados. Referências e metadados necessários ao funcionamento da ferramenta podem ser armazenados temporariamente no navegador ou sincronizados em nuvem, conforme as opções escolhidas pelo usuário.',
+            'O AniJunban não reivindica propriedade sobre os títulos, personagens, marcas, imagens, obras ou demais conteúdos pertencentes a terceiros. Os direitos autorais e demais direitos de propriedade intelectual permanecem com seus respectivos titulares.',
+            'O AniJunban não armazena arquivos de imagens de capas nem textos de sinopses em seu banco de dados. Referências e metadados necessários ao funcionamento da ferramenta podem ser armazenados temporariamente no navegador ou sincronizados em nuvem, conforme as opções escolhidas pelo usuário.',
             'O uso das informações fornecidas pelas plataformas externas está sujeito às condições e aos termos aplicáveis de cada fornecedor.',
           ],
         },
         {
           title: '3. Independência',
           paragraphs: [
-            'O AniMatch é um projeto independente e não possui vínculo, parceria, patrocínio ou endosso oficial do AniList, Kitsu ou MyAnimeList. Os nomes e as marcas dessas plataformas são mencionados exclusivamente para identificar os serviços com os quais o AniMatch pode interagir.',
+            'O AniJunban é um projeto independente e não possui vínculo, parceria, patrocínio ou endosso oficial do AniList, Kitsu ou MyAnimeList. Os nomes e as marcas dessas plataformas são mencionados exclusivamente para identificar os serviços com os quais o AniJunban pode interagir.',
           ],
         },
       ],
@@ -34,22 +34,22 @@ export const legalContent = {
     privacy: {
       title: 'Política de Privacidade',
       lastUpdated: 'Última atualização: 12 de dezembro de 2026',
-      intro: 'Esta Política de Privacidade explica como o AniMatch coleta, consulta, utiliza, armazena e protege informações durante a utilização do serviço. O AniMatch busca limitar o tratamento de informações ao necessário para oferecer suas funcionalidades de análise de preferências e recomendação personalizada.',
+      intro: 'Esta Política de Privacidade explica como o AniJunban coleta, consulta, utiliza, armazena e protege informações durante a utilização do serviço. O AniJunban busca limitar o tratamento de informações ao necessário para oferecer suas funcionalidades de análise de preferências e recomendação personalizada.',
       sections: [
         {
           title: '1. Responsável pelo tratamento',
           paragraphs: [
-            'O responsável pelo AniMatch e pelo tratamento de dados no âmbito do serviço é: Controlador: Wagner Santos. Canal para solicitações de privacidade e proteção de dados: animatch@duck.com ou github.com/wagnergsantos/animatch/issues.',
+            'O responsável pelo AniJunban e pelo tratamento de dados no âmbito do serviço é: Controlador: Wagner Santos. Canal para solicitações de privacidade e proteção de dados: anijunban@duck.com ou github.com/wagnergsantos/anijunban/issues.',
             'Para solicitações que envolvam dados pessoais, recomenda-se utilizar o e-mail indicado acima para evitar a exposição de informações em espaços públicos.',
           ],
         },
         {
           title: '2. Informações consultadas nas plataformas externas',
           paragraphs: [
-            'Para realizar as análises e recomendações, o AniMatch consulta listas públicas de animes disponibilizadas pelo próprio usuário nas plataformas compatíveis (identificadores, títulos, notas, gêneros, status de visualização).',
+            'Para realizar as análises e recomendações, o AniJunban consulta listas públicas de animes disponibilizadas pelo próprio usuário nas plataformas compatíveis (identificadores, títulos, notas, gêneros, status de visualização).',
             'A consulta depende da disponibilidade pública das listas e do funcionamento das APIs de terceiros. Listas públicas de outros usuários pesquisadas não são enviadas à nuvem sem o vínculo explícito da conta pelo titular.',
             'Durante o uso, o seu navegador se conecta diretamente às APIs do AniList e do Kitsu e carrega as imagens de capa a partir dos servidores do AniList, do Kitsu e do MyAnimeList. Como em qualquer acesso à internet, esses serviços recebem o seu endereço IP e dados técnicos do navegador, e os tratam conforme as próprias políticas de privacidade.',
-            'No caso do MyAnimeList, devido a restrições técnicas do provedor (CORS), as requisições passam por um servidor intermediário (proxy). O endereço IP do requisitante é processado exclusivamente em memória de forma volátil durante até 60 segundos para prevenção de abusos e controle de taxa de requisições (rate limiting). O código do AniMatch não grava o seu endereço IP nem as suas listas em disco ou banco de dados. O proxy e a tradução rodam na infraestrutura da Cloudflare. Esses provedores podem registrar metadados técnicos das requisições, como endereço IP, data e hora, em registros operacionais e de segurança, conforme as próprias políticas e prazos de retenção.',
+            'No caso do MyAnimeList, devido a restrições técnicas do provedor (CORS), as requisições passam por um servidor intermediário (proxy). O endereço IP do requisitante é processado exclusivamente em memória de forma volátil durante até 60 segundos para prevenção de abusos e controle de taxa de requisições (rate limiting). O código do AniJunban não grava o seu endereço IP nem as suas listas em disco ou banco de dados. O proxy e a tradução rodam na infraestrutura da Cloudflare. Esses provedores podem registrar metadados técnicos das requisições, como endereço IP, data e hora, em registros operacionais e de segurança, conforme as próprias políticas e prazos de retenção.',
             'Tradução sob demanda de sinopses: ao solicitar tradução, apenas o título e o texto da sinopse em inglês são transmitidos ao serviço Cloudflare Workers AI. Não enviamos seus dados de conta, listas ou perfil.',
           ],
         },
@@ -63,7 +63,7 @@ export const legalContent = {
         {
           title: '4. Sincronização em nuvem e contas vinculadas',
           paragraphs: [
-            'Criar uma conta é opcional. Ao criar a conta, o AniMatch passa a guardar no Supabase os seus dados de autenticação e as suas preferências. As listas de animes só são enviadas à nuvem depois que você confirma que a conta do provedor é sua, pelo botão "Vincular e salvar na minha nuvem".',
+            'Criar uma conta é opcional. Ao criar a conta, o AniJunban passa a guardar no Supabase os seus dados de autenticação e as suas preferências. As listas de animes só são enviadas à nuvem depois que você confirma que a conta do provedor é sua, pelo botão "Vincular e salvar na minha nuvem".',
             'Visitantes ou usuários sem conta vinculada mantêm seus dados de listas estritamente locais no navegador (IndexedDB).',
           ],
         },
@@ -72,7 +72,7 @@ export const legalContent = {
           paragraphs: [
             'Ao criar uma conta, são armazenados no Supabase os dados de autenticação e as preferências do usuário (tema, idioma, serviços de streaming, modo de exibição). Quando você vincula explicitamente uma conta de provedor externo, também são armazenados os usernames vinculados e snapshots das listas de animes (títulos, notas e status).',
             'A autenticação é gerenciada pelo Supabase Auth: armazenamos o e-mail do usuário e senhas protegidas com hash criptográfico seguro (sem armazenamento em texto simples) ou tokens de autenticação social.',
-            'Login com Google: se você escolher entrar com o Google, o Google confirma a sua identidade e envia ao AniMatch, por meio do Supabase Auth, o seu e-mail, nome e foto de perfil. O e-mail identifica a sua conta. O nome e a foto ficam nos dados da conta no Supabase e não são exibidos no app. Você pode revogar o acesso em myaccount.google.com/permissions.',
+            'Login com Google: se você escolher entrar com o Google, o Google confirma a sua identidade e envia ao AniJunban, por meio do Supabase Auth, o seu e-mail, nome e foto de perfil. O e-mail identifica a sua conta. O nome e a foto ficam nos dados da conta no Supabase e não são exibidos no app. Você pode revogar o acesso em myaccount.google.com/permissions.',
           ],
         },
         {
@@ -84,13 +84,13 @@ export const legalContent = {
         {
           title: '7. Finalidades do tratamento',
           paragraphs: [
-            'As informações são utilizadas estritamente para gerar recomendações personalizadas, permitir persistência multi-dispositivo e proteger o acesso às funcionalidades. O AniMatch não comercializa listas pessoais nem perfis de gosto.',
+            'As informações são utilizadas estritamente para gerar recomendações personalizadas, permitir persistência multi-dispositivo e proteger o acesso às funcionalidades. O AniJunban não comercializa listas pessoais nem perfis de gosto.',
           ],
         },
         {
           title: '8. Cookies e Armazenamento Local',
           paragraphs: [
-            'O AniMatch utiliza unicamente armazenamento local estritamente necessário ao funcionamento (localStorage e IndexedDB para cache de listas, preferências e histórico recente).',
+            'O AniJunban utiliza unicamente armazenamento local estritamente necessário ao funcionamento (localStorage e IndexedDB para cache de listas, preferências e histórico recente).',
             'Para medir visitas agregadas e métricas técnicas de desempenho (Core Web Vitals), o site utiliza o Cloudflare Web Analytics, que opera sem cookies e sem rastreamento individual entre sites.',
             'O aplicativo não utiliza cookies de rastreamento de terceiros nem redes de publicidade direcionada.',
           ],
@@ -118,12 +118,12 @@ export const legalContent = {
     terms: {
       title: 'Termos de Uso',
       lastUpdated: 'Última atualização: 24 de novembro de 2026',
-      intro: 'Ao utilizar o AniMatch, o usuário declara que leu e compreendeu estes Termos de Uso.',
+      intro: 'Ao utilizar o AniJunban, o usuário declara que leu e compreendeu estes Termos de Uso.',
       sections: [
         {
           title: '1. Sobre o serviço',
           paragraphs: [
-            'O AniMatch é uma ferramenta independente de análise de preferências e recomendação personalizada de animes. O serviço não hospeda, transmite ou disponibiliza episódios de animes e não substitui as plataformas de origem das listas.',
+            'O AniJunban é uma ferramenta independente de análise de preferências e recomendação personalizada de animes. O serviço não hospeda, transmite ou disponibiliza episódios de animes e não substitui as plataformas de origem das listas.',
           ],
         },
         {
@@ -141,13 +141,13 @@ export const legalContent = {
         {
           title: '4. Idade mínima',
           paragraphs: [
-            'O AniMatch estabelece, como política própria de utilização de contas em nuvem, a idade mínima de 16 anos. O tratamento de dados pessoais de crianças e adolescentes observa as exigências legais aplicáveis, especialmente o princípio do melhor interesse.',
+            'O AniJunban estabelece, como política própria de utilização de contas em nuvem, a idade mínima de 16 anos. O tratamento de dados pessoais de crianças e adolescentes observa as exigências legais aplicáveis, especialmente o princípio do melhor interesse.',
           ],
         },
         {
           title: '5. Uso das plataformas externas',
           paragraphs: [
-            'O AniMatch depende das APIs públicas de AniList, Kitsu e MyAnimeList, sem controle sobre a disponibilidade ininterrupta dos serviços externos.',
+            'O AniJunban depende das APIs públicas de AniList, Kitsu e MyAnimeList, sem controle sobre a disponibilidade ininterrupta dos serviços externos.',
           ],
         },
         {
@@ -159,7 +159,7 @@ export const legalContent = {
         {
           title: '7. Propriedade intelectual',
           paragraphs: [
-            'A identidade visual, código e elementos originais do AniMatch pertencem ao desenvolvedor. Títulos, marcas e artes pertencem aos seus respectivos titulares.',
+            'A identidade visual, código e elementos originais do AniJunban pertencem ao desenvolvedor. Títulos, marcas e artes pertencem aos seus respectivos titulares.',
           ],
         },
         {
@@ -179,16 +179,16 @@ export const legalContent = {
   },
   en: {
     about: {
-      title: 'About AniMatch',
+      title: 'About AniJunban',
       sections: [
         {
-          title: '1. What is AniMatch',
+          title: '1. What is AniJunban',
           paragraphs: [
-            'AniMatch is an independent, free, and non-commercial tool designed to analyze personal preferences and provide personalized anime recommendations.',
+            'AniJunban is an independent, free, and non-commercial tool designed to analyze personal preferences and provide personalized anime recommendations.',
             'The tool queries public lists shared by users on compatible platforms, including AniList, Kitsu, and MyAnimeList.',
-            'Based on this data, AniMatch analyzes completed or watching titles, personal scores, and community averages. It calculates genre affinity indicators and other media traits like format and release year.',
+            'Based on this data, AniJunban analyzes completed or watching titles, personal scores, and community averages. It calculates genre affinity indicators and other media traits like format and release year.',
             'These insights are used to rank and organize your "Plan to Watch" list, prioritizing titles with the highest genuine compatibility with your taste.',
-            'AniMatch is not a streaming platform, does not host video files, does not manage user accounts on external platforms, and never modifies your original lists.',
+            'AniJunban is not a streaming platform, does not host video files, does not manage user accounts on external platforms, and never modifies your original lists.',
           ],
         },
         {
@@ -196,14 +196,14 @@ export const legalContent = {
           paragraphs: [
             'Anime information is retrieved via official public APIs provided by AniList, Kitsu, and MyAnimeList.',
             'This data includes identifiers, titles, genres, formats, episode counts, community scores, cover images, and streaming references.',
-            'AniMatch claims no ownership over third-party titles, characters, trademarks, or visual artwork. All copyrights and intellectual property remain with their respective owners.',
-            'AniMatch does not store image files or synopsis texts in its database. References and metadata are cached temporarily in your browser or synced to the cloud according to your preferences.',
+            'AniJunban claims no ownership over third-party titles, characters, trademarks, or visual artwork. All copyrights and intellectual property remain with their respective owners.',
+            'AniJunban does not store image files or synopsis texts in its database. References and metadata are cached temporarily in your browser or synced to the cloud according to your preferences.',
           ],
         },
         {
           title: '3. Independence',
           paragraphs: [
-            'AniMatch is an independent project with no official affiliation, sponsorship, or endorsement from AniList, Kitsu, or MyAnimeList. Third-party brand names are used strictly for service identification.',
+            'AniJunban is an independent project with no official affiliation, sponsorship, or endorsement from AniList, Kitsu, or MyAnimeList. Third-party brand names are used strictly for service identification.',
           ],
         },
       ],
@@ -211,22 +211,22 @@ export const legalContent = {
     privacy: {
       title: 'Privacy Policy',
       lastUpdated: 'Last updated: December 12, 2026',
-      intro: 'This Privacy Policy explains how AniMatch collects, accesses, uses, stores, and protects information. AniMatch minimizes data collection strictly to what is required for personalized recommendation features.',
+      intro: 'This Privacy Policy explains how AniJunban collects, accesses, uses, stores, and protects information. AniJunban minimizes data collection strictly to what is required for personalized recommendation features.',
       sections: [
         {
           title: '1. Data Controller',
           paragraphs: [
-            'The controller responsible for personal data processing within AniMatch is Wagner Santos. Privacy contact: animatch@duck.com or github.com/wagnergsantos/animatch/issues.',
+            'The controller responsible for personal data processing within AniJunban is Wagner Santos. Privacy contact: anijunban@duck.com or github.com/wagnergsantos/anijunban/issues.',
             'For requests involving personal data, please contact us via email to avoid posting sensitive details in public repositories.',
           ],
         },
         {
           title: '2. External Platform Information',
           paragraphs: [
-            'To generate recommendations, AniMatch queries public anime lists provided by the user on compatible platforms (titles, genres, ratings, watch status).',
+            'To generate recommendations, AniJunban queries public anime lists provided by the user on compatible platforms (titles, genres, ratings, watch status).',
             'Queries depend on public list availability and external API health. Searching other public usernames never saves their data to the cloud unless explicitly linked by the owner.',
             'During use, your browser connects directly to the AniList and Kitsu APIs and loads cover images from AniList, Kitsu, and MyAnimeList servers. As with any internet request, these services receive your IP address and browser technical data, handling them according to their own privacy policies.',
-            'For MyAnimeList, due to technical provider restrictions (CORS), queries are routed through an intermediate proxy server. The requester’s IP address is processed strictly in volatile memory for up to 60 seconds solely for abuse prevention and rate limiting. AniMatch code does not write your IP address or your lists to disk or a database. AniMatch is hosted on Cloudflare, and the proxy and translation features run on Cloudflare infrastructure. Those providers may log technical request metadata, such as IP address, date, and time, in operational and security logs under their own policies and retention periods.',
+            'For MyAnimeList, due to technical provider restrictions (CORS), queries are routed through an intermediate proxy server. The requester’s IP address is processed strictly in volatile memory for up to 60 seconds solely for abuse prevention and rate limiting. AniJunban code does not write your IP address or your lists to disk or a database. AniJunban is hosted on Cloudflare, and the proxy and translation features run on Cloudflare infrastructure. Those providers may log technical request metadata, such as IP address, date, and time, in operational and security logs under their own policies and retention periods.',
             'On-demand synopsis translation: when requested, only the English title and synopsis text are sent to Cloudflare Workers AI. We do not transmit your account, list, or profile data.',
           ],
         },
@@ -240,7 +240,7 @@ export const legalContent = {
         {
           title: '4. Cloud Synchronization & Linked Accounts',
           paragraphs: [
-            'Creating an account is optional. Once you create an account, AniMatch stores your authentication data and preferences in Supabase. Your anime lists are only uploaded to the cloud after you confirm ownership of the external provider account via the "Link and save to my cloud" button.',
+            'Creating an account is optional. Once you create an account, AniJunban stores your authentication data and preferences in Supabase. Your anime lists are only uploaded to the cloud after you confirm ownership of the external provider account via the "Link and save to my cloud" button.',
             'Guest users and unlinked accounts keep their anime list data strictly local to the browser (IndexedDB).',
           ],
         },
@@ -249,7 +249,7 @@ export const legalContent = {
           paragraphs: [
             'When you create an account, Supabase stores your authentication data and user preferences (theme, language, streaming subscriptions, display settings). When you explicitly link an external provider account, linked usernames and snapshots of your anime lists (titles, status, ratings) are also stored.',
             'Authentication is handled securely via Supabase Auth: we store your user email and cryptographically hashed passwords (no plain-text passwords) or social login tokens.',
-            'Google Sign-In: if you choose to sign in with Google, Google verifies your identity and sends your email, name, and profile picture to AniMatch via Supabase Auth. Your email identifies your account. Your name and profile picture remain in your Supabase account metadata and are not displayed in the app. You can revoke access anytime at myaccount.google.com/permissions.',
+            'Google Sign-In: if you choose to sign in with Google, Google verifies your identity and sends your email, name, and profile picture to AniJunban via Supabase Auth. Your email identifies your account. Your name and profile picture remain in your Supabase account metadata and are not displayed in the app. You can revoke access anytime at myaccount.google.com/permissions.',
           ],
         },
         {
@@ -261,13 +261,13 @@ export const legalContent = {
         {
           title: '7. Processing Purposes',
           paragraphs: [
-            'Data is processed solely to provide recommendations, enable cross-device synchronization, and secure features. AniMatch never sells user lists or personal taste profiles.',
+            'Data is processed solely to provide recommendations, enable cross-device synchronization, and secure features. AniJunban never sells user lists or personal taste profiles.',
           ],
         },
         {
           title: '8. Cookies & Local Storage',
           paragraphs: [
-            'AniMatch uses browser storage (localStorage and IndexedDB) strictly required for application functionality (list caching, preferences, recent history).',
+            'AniJunban uses browser storage (localStorage and IndexedDB) strictly required for application functionality (list caching, preferences, recent history).',
             'To measure aggregated visits and technical performance metrics (Core Web Vitals), the site uses Cloudflare Web Analytics, which operates without cookies and without cross-site individual tracking.',
             'The application does not use third-party tracking cookies or targeted advertising networks.',
           ],
@@ -295,12 +295,12 @@ export const legalContent = {
     terms: {
       title: 'Terms of Use',
       lastUpdated: 'Last updated: November 24, 2026',
-      intro: 'By accessing or using AniMatch, you agree to be bound by these Terms of Use.',
+      intro: 'By accessing or using AniJunban, you agree to be bound by these Terms of Use.',
       sections: [
         {
           title: '1. About the Service',
           paragraphs: [
-            'AniMatch is an independent anime recommendation and preference analysis tool. The service does not stream, host, or distribute video content and does not replace original cataloging platforms.',
+            'AniJunban is an independent anime recommendation and preference analysis tool. The service does not stream, host, or distribute video content and does not replace original cataloging platforms.',
           ],
         },
         {
@@ -318,13 +318,13 @@ export const legalContent = {
         {
           title: '4. Minimum Age',
           paragraphs: [
-            'AniMatch policy requires users creating cloud accounts to be at least 16 years of age in compliance with applicable child and adolescent protection standards.',
+            'AniJunban policy requires users creating cloud accounts to be at least 16 years of age in compliance with applicable child and adolescent protection standards.',
           ],
         },
         {
           title: '5. External Services',
           paragraphs: [
-            'AniMatch relies on public APIs from AniList, Kitsu, and MyAnimeList. We do not guarantee uninterrupted third-party integration availability.',
+            'AniJunban relies on public APIs from AniList, Kitsu, and MyAnimeList. We do not guarantee uninterrupted third-party integration availability.',
           ],
         },
         {
@@ -336,7 +336,7 @@ export const legalContent = {
         {
           title: '7. Intellectual Property',
           paragraphs: [
-            'Original UI code and design elements belong to AniMatch. Third-party titles, artwork, and trademarks belong to their respective copyright holders.',
+            'Original UI code and design elements belong to AniJunban. Third-party titles, artwork, and trademarks belong to their respective copyright holders.',
           ],
         },
         {
@@ -356,16 +356,16 @@ export const legalContent = {
   },
   ja: {
     about: {
-      title: 'AniMatchについて',
+      title: 'AniJunbanについて',
       sections: [
         {
-          title: '1. AniMatchについて',
+          title: '1. AniJunbanについて',
           paragraphs: [
-            'AniMatchは、個人の好みを分析し、最適なアニメを提案する独立した無料の非商用ツールです。',
+            'AniJunbanは、個人の好みを分析し、最適なアニメを提案する独立した無料の非商用ツールです。',
             'AniList、Kitsu、MyAnimeListなどの対応プラットフォーム上で公開されているユーザーのリストを参照して動作します。',
             '視聴済み作品のスコアやコミュニティ平均を分析し、ジャンルごとの親和性やフォーマットなどの特徴をベイズ推定により算出します。',
             'これらの指標を活用し、あなたの「Plan to Watch（見たいリスト）」を好みに合致する順にスマートに並び替えます。',
-            'AniMatchは動画配信サービスではなく、動画ファイルのホスティングや外部プラットフォームのリスト改変は行いません。',
+            'AniJunbanは動画配信サービスではなく、動画ファイルのホスティングや外部プラットフォームのリスト改変は行いません。',
           ],
         },
         {
@@ -373,13 +373,13 @@ export const legalContent = {
           paragraphs: [
             'アニメ関連のメタデータはAniList、Kitsu、MyAnimeListの公式公開APIを通じて取得されています。',
             'タイトル、キャラクター、商標、画像などの知的財産権はすべて各権利者および配信事業者に帰属します。',
-            'AniMatchのサーバーには画像ファイルやあらすじ本文は保存されず、ブラウザのキャッシュまたはクラウド同期設定としてのみ保持されます。',
+            'AniJunbanのサーバーには画像ファイルやあらすじ本文は保存されず、ブラウザのキャッシュまたはクラウド同期設定としてのみ保持されます。',
           ],
         },
         {
           title: '3. 独立性',
           paragraphs: [
-            'AniMatchは独立した個人プロジェクトであり、AniList、Kitsu、MyAnimeListとは公式な提携・推奨関係はありません。サービス名は互換性識別の目的でのみ使用しています。',
+            'AniJunbanは独立した個人プロジェクトであり、AniList、Kitsu、MyAnimeListとは公式な提携・推奨関係はありません。サービス名は互換性識別の目的でのみ使用しています。',
           ],
         },
       ],
@@ -387,12 +387,12 @@ export const legalContent = {
     privacy: {
       title: 'プライバシーポリシー',
       lastUpdated: '最終更新日：2026年12月12日',
-      intro: '本プライバシーポリシーは、AniMatchにおける情報の収集、利用、保管、および保護方針を説明するものです。必要な最小限のデータのみを処理します。',
+      intro: '本プライバシーポリシーは、AniJunbanにおける情報の収集、利用、保管、および保護方針を説明するものです。必要な最小限のデータのみを処理します。',
       sections: [
         {
           title: '1. データ管理者',
           paragraphs: [
-            'AniMatchのデータ管理責任者：Wagner Santos。プライバシーに関するお問い合わせ窓口：animatch@duck.com または github.com/wagnergsantos/animatch/issues。',
+            'AniJunbanのデータ管理責任者：Wagner Santos。プライバシーに関するお問い合わせ窓口：anijunban@duck.com または github.com/wagnergsantos/anijunban/issues。',
             '個人情報を含むお問い合わせは、公開リポジトリでの情報露出を避けるため、上記メールアドレス宛にお願いいたします。',
           ],
         },
@@ -402,7 +402,7 @@ export const legalContent = {
             'レコメンド生成のため、ユーザーが指定した公開アニメリスト（タイトル、ジャンル、評価スコア、視聴ステータス）を参照します。',
             'アカウント連携を行っていない他のユーザーの公開リストを検索した場合でも、本人の明示的な連携なしにクラウドへ保存されることはありません。',
             '利用中、お使いのブラウザはAniListおよびKitsuのAPIに直接接続し、AniList、Kitsu、MyAnimeListのサーバーからカバー画像を読み込みます。一般的なインターネット通信と同様に、これらのサービスはお客様のIPアドレスやブラウザの技術情報を受信し、各社のプライバシーポリシーに従って取り扱います。',
-            'MyAnimeListの場合、プロバイダ側の技術的制限（CORS）により、通信は中間プロキシサーバーを経由します。不正利用防止およびレートリミット制御のため、接続元IPアドレスは揮発性メモリ上で最大60秒間のみ一時処理されます。AniMatchのコードがお客様のIPアドレスやリストをディスクやデータベースに記録することはありません。AniMatchはCloudflare上でホストされており、プロキシおよび翻訳機能はCloudflareのインフラストラクチャ上で動作します。これらのプロバイダは、それぞれのポリシーおよび保持期間に従い、運用・セキュリティログとしてIPアドレスや日時などの技術的メタデータを記録する場合があります。',
+            'MyAnimeListの場合、プロバイダ側の技術的制限（CORS）により、通信は中間プロキシサーバーを経由します。不正利用防止およびレートリミット制御のため、接続元IPアドレスは揮発性メモリ上で最大60秒間のみ一時処理されます。AniJunbanのコードがお客様のIPアドレスやリストをディスクやデータベースに記録することはありません。AniJunbanはCloudflare上でホストされており、プロキシおよび翻訳機能はCloudflareのインフラストラクチャ上で動作します。これらのプロバイダは、それぞれのポリシーおよび保持期間に従い、運用・セキュリティログとしてIPアドレスや日時などの技術的メタデータを記録する場合があります。',
             'オンデマンドのあらすじ翻訳：翻訳要求時、英語タイトルとあらすじテキストのみがCloudflare Workers AIに送信されます。アカウント、リスト、プロフィールのデータが送信されることはありません。',
           ],
         },
@@ -416,7 +416,7 @@ export const legalContent = {
         {
           title: '4. クラウド同期と連携アカウント',
           paragraphs: [
-            'アカウント作成は任意です。アカウントを作成すると、AniMatchはSupabase上に認証情報と設定を保存します。アニメリストがクラウドに送信されるのは、「連携してクラウドに保存」ボタンで外部アカウントの所有権を確認した後に限られます。',
+            'アカウント作成は任意です。アカウントを作成すると、AniJunbanはSupabase上に認証情報と設定を保存します。アニメリストがクラウドに送信されるのは、「連携してクラウドに保存」ボタンで外部アカウントの所有権を確認した後に限られます。',
             'ゲストユーザーや未連携アカウントのリストデータは、ブラウザのローカル（IndexedDB）のみに保持されます。',
           ],
         },
@@ -425,7 +425,7 @@ export const legalContent = {
           paragraphs: [
             'アカウントを作成すると、Supabase上に認証データおよび設定情報（テーマ、言語、配信サブスクリプション、表示設定）が保存されます。外部プロバイダのアカウントを明示的に連携した場合、連携ユーザー名およびアニメリストのスナップショット（タイトル、評価、ステータス）も保存されます。',
             '認証はSupabase Authによって安全に管理されます。メールアドレスと暗号化ハッシュ化されたパスワード（平文保存なし）またはソーシャルログインのトークンのみを保存します。',
-            'Googleログイン：Googleでのログインを選択した場合、Googleが本人確認を行い、Supabase Authを通じてメールアドレス、氏名、プロフィール画像がAniMatchに送信されます。メールアドレスはアカウントの識別に利用され、氏名と画像はSupabaseのアカウント情報内に保持されますが、アプリ画面には表示されません。アクセス許可は myaccount.google.com/permissions からいつでも取り消せます。',
+            'Googleログイン：Googleでのログインを選択した場合、Googleが本人確認を行い、Supabase Authを通じてメールアドレス、氏名、プロフィール画像がAniJunbanに送信されます。メールアドレスはアカウントの識別に利用され、氏名と画像はSupabaseのアカウント情報内に保持されますが、アプリ画面には表示されません。アクセス許可は myaccount.google.com/permissions からいつでも取り消せます。',
           ],
         },
         {
@@ -443,7 +443,7 @@ export const legalContent = {
         {
           title: '8. Cookieおよびローカルストレージ',
           paragraphs: [
-            'AniMatchはサービスの基本機能（リストのキャッシュ、設定、最近の履歴）に必要なローカルストレージのみを使用します。',
+            'AniJunbanはサービスの基本機能（リストのキャッシュ、設定、最近の履歴）に必要なローカルストレージのみを使用します。',
             'アクセス数やパフォーマンス指標（Core Web Vitals）の集計には、Cookieを使用せず個人を追跡しないCloudflare Web Analyticsを利用しています。',
             'サードパーティによる追跡用Cookieやターゲティング広告ネットワークは使用していません。',
           ],
@@ -471,12 +471,12 @@ export const legalContent = {
     terms: {
       title: '利用規約',
       lastUpdated: '最終更新日：2026年11月24日',
-      intro: 'AniMatchをご利用いただくことで、本利用規約に同意したものとみなされます。',
+      intro: 'AniJunbanをご利用いただくことで、本利用規約に同意したものとみなされます。',
       sections: [
         {
           title: '1. サービスについて',
           paragraphs: [
-            'AniMatchは独立したアニメレコメンドおよび好み分析ツールです。動画配信やファイルの配布は行いません。',
+            'AniJunbanは独立したアニメレコメンドおよび好み分析ツールです。動画配信やファイルの配布は行いません。',
           ],
         },
         {
@@ -512,7 +512,7 @@ export const legalContent = {
         {
           title: '7. 知的財産権',
           paragraphs: [
-            'AniMatchの独自コードおよびデザインの権利は開発者に帰属します。作品名、商標、画像は各権利者に帰属します。',
+            'AniJunbanの独自コードおよびデザインの権利は開発者に帰属します。作品名、商標、画像は各権利者に帰属します。',
           ],
         },
         {

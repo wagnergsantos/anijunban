@@ -257,7 +257,7 @@ describe('AuthModal', () => {
 
     expect(mockSignInWithOAuth).not.toHaveBeenCalled()
     expect(screen.getByRole('alert')).toHaveTextContent(/16 anos|termos/i)
-    expect(window.sessionStorage.getItem('animatch_pending_oauth_terms')).toBeNull()
+    expect(window.sessionStorage.getItem('anijunban_pending_oauth_terms')).toBeNull()
   })
 
   it('allows Google OAuth on signup tab after checking 16+ terms consent and records pending terms in sessionStorage', async () => {
@@ -276,7 +276,7 @@ describe('AuthModal', () => {
       })
     })
 
-    const stored = JSON.parse(window.sessionStorage.getItem('animatch_pending_oauth_terms'))
+    const stored = JSON.parse(window.sessionStorage.getItem('anijunban_pending_oauth_terms'))
     expect(stored).toMatchObject({
       accepted_terms_at: expect.any(String),
       terms_version: '1.0',

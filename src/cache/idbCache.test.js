@@ -5,12 +5,19 @@ import {
   clearIdbCache,
   clearAllLocalData,
   buildProviderCacheKey,
+  openDatabase,
+  IDB_DB_VERSION,
   MAX_IDB_ENTRIES,
 } from './idbCache.js'
 import { DEFAULT_CACHE_TTL } from './apiCache.js'
+import { IDB_CONFIG } from '../lib/storageKeys.js'
 
-function createFakeIndexedDB() {
+function createFakeIndexedDB({ initialVersion = 0, initialStores = {} } = {}) {
   const stores = new Map()
+  for (const [name, entries] of Object.entries(initialStores)) {
+    stores.set(name, new Map(entries))
+  }
+  let currentVersion = initialVersion
 
   const createObjectStoreInstance = (name) => {
     if (!stores.has(name)) {
@@ -43,6 +50,14 @@ function createFakeIndexedDB() {
         })
         return req
       },
+      clear() {
+        const req = { result: undefined, onsuccess: null, onerror: null }
+        map.clear()
+        queueMicrotask(() => {
+          req.onsuccess?.({ target: req })
+        })
+        return req
+      },
       getAll() {
         const req = { result: [], onsuccess: null, onerror: null }
         queueMicrotask(() => {
@@ -56,7 +71,7 @@ function createFakeIndexedDB() {
 
   return {
     _stores: stores,
-    open() {
+    open(_name, version = 1) {
       const req = {
         result: null,
         onupgradeneeded: null,
@@ -74,7 +89,8 @@ function createFakeIndexedDB() {
           }),
         }
         req.result = db
-        if (!stores.has('anime_lists')) {
+        if (version > currentVersion) {
+          currentVersion = version
           req.onupgradeneeded?.({ target: req })
         }
         req.onsuccess?.({ target: req })
@@ -106,9 +122,9 @@ describe('idbCache', () => {
   })
 
   it('monta a chave padronizada por provedor via buildProviderCacheKey', () => {
-    expect(buildProviderCacheKey('anilist', 'WagUser')).toBe('animatch_cache_waguser')
-    expect(buildProviderCacheKey('kitsu', 'WagUser')).toBe('animatch_kitsu_cache_waguser')
-    expect(buildProviderCacheKey('mal', 'WagUser')).toBe('animatch_mal_cache_waguser')
+    expect(buildProviderCacheKey('anilist', 'WagUser')).toBe('anijunban_cache_waguser')
+    expect(buildProviderCacheKey('kitsu', 'WagUser')).toBe('anijunban_kitsu_cache_waguser')
+    expect(buildProviderCacheKey('mal', 'WagUser')).toBe('anijunban_mal_cache_waguser')
   })
 
   it('grava e lê dados frescos (< 6h) a partir do IndexedDB', async () => {
@@ -181,28 +197,28 @@ describe('idbCache', () => {
     expect(result.source).toBe('localStorage')
   })
 
-  it('limpa todas as entradas do IndexedDB e todas as chaves animatch_* do localStorage em clearAllLocalData', async () => {
+  it('limpa todas as entradas do IndexedDB e todas as chaves anijunban_* do localStorage em clearAllLocalData', async () => {
     const key1 = buildProviderCacheKey('anilist', 'user1')
     const key2 = buildProviderCacheKey('kitsu', 'user2')
     await writeIdbCache(key1, [{ id: 1 }])
     await writeIdbCache(key2, [{ id: 2 }])
-    localStorage.setItem('animatch_settings', '{"theme":"dark"}')
-    localStorage.setItem('animatch_recent_users', '["user1"]')
+    localStorage.setItem('anijunban_settings', '{"theme":"dark"}')
+    localStorage.setItem('anijunban_recent_users', '["user1"]')
     localStorage.setItem('other_app_key', 'keep_me')
 
     await clearAllLocalData()
 
     expect(await readIdbCache(key1)).toBeNull()
     expect(await readIdbCache(key2)).toBeNull()
-    expect(localStorage.getItem('animatch_settings')).toBeNull()
-    expect(localStorage.getItem('animatch_recent_users')).toBeNull()
+    expect(localStorage.getItem('anijunban_settings')).toBeNull()
+    expect(localStorage.getItem('anijunban_recent_users')).toBeNull()
     expect(localStorage.getItem('other_app_key')).toBe('keep_me')
   })
 
   it('limpa todas as caches do CacheStorage em clearAllLocalData quando disponivel', async () => {
     const deletedCaches = []
     const mockCaches = {
-      keys: vi.fn().mockResolvedValue(['animatch-v1', 'animatch-v2']),
+      keys: vi.fn().mockResolvedValue(['anijunban-v1', 'anijunban-v2']),
       delete: vi.fn().mockImplementation((name) => {
         deletedCaches.push(name)
         return Promise.resolve(true)
@@ -213,12 +229,64 @@ describe('idbCache', () => {
     try {
       await clearAllLocalData()
       expect(mockCaches.keys).toHaveBeenCalledTimes(1)
-      expect(mockCaches.delete).toHaveBeenCalledWith('animatch-v1')
-      expect(mockCaches.delete).toHaveBeenCalledWith('animatch-v2')
-      expect(deletedCaches).toEqual(['animatch-v1', 'animatch-v2'])
+      expect(mockCaches.delete).toHaveBeenCalledWith('anijunban-v1')
+      expect(mockCaches.delete).toHaveBeenCalledWith('anijunban-v2')
+      expect(deletedCaches).toEqual(['anijunban-v1', 'anijunban-v2'])
     } finally {
       vi.unstubAllGlobals()
     }
+  })
+
+  it('upgrade v1 → v2 cria store recommendations preservando anime_lists intacta', async () => {
+    const existingKey = buildProviderCacheKey('anilist', 'legacyUser')
+    const existingRecord = {
+      cacheKey: existingKey,
+      value: [{ status: 'COMPLETED', score: 10, media: { id: 777 } }],
+      timestamp: Date.now(),
+    }
+    const v1Db = createFakeIndexedDB({
+      initialVersion: 1,
+      initialStores: {
+        [IDB_CONFIG.STORE_NAME]: [[existingKey, existingRecord]],
+      },
+    })
+    vi.stubGlobal('indexedDB', v1Db)
+    if (typeof window !== 'undefined') {
+      window.indexedDB = v1Db
+    }
+
+    expect(IDB_DB_VERSION).toBe(2)
+    const db = await openDatabase()
+    expect(db).not.toBeNull()
+    expect(db.objectStoreNames.contains(IDB_CONFIG.STORE_NAME)).toBe(true)
+    expect(db.objectStoreNames.contains(IDB_CONFIG.RECS_STORE)).toBe(true)
+
+    const preserved = await readIdbCache(existingKey)
+    expect(preserved).not.toBeNull()
+    expect(preserved.value).toEqual(existingRecord.value)
+  })
+
+  it('clearAllLocalData limpa tanto anime_lists quanto recommendations', async () => {
+    const listKey = buildProviderCacheKey('anilist', 'alice')
+    await writeIdbCache(listKey, [{ id: 1 }])
+
+    const db = await openDatabase()
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_CONFIG.RECS_STORE, 'readwrite')
+      const req = tx.objectStore(IDB_CONFIG.RECS_STORE).put({
+        cacheKey: 'recs:anilist:abcd1234:1:00000000:ALL',
+        value: [{ id: 10, predictedScore: 9.1 }],
+        timestamp: Date.now(),
+      })
+      req.onsuccess = () => resolve()
+    })
+
+    expect(fakeIdb._stores.get(IDB_CONFIG.RECS_STORE).size).toBe(1)
+
+    await clearAllLocalData()
+
+    expect(fakeIdb._stores.get(IDB_CONFIG.STORE_NAME).size).toBe(0)
+    expect(fakeIdb._stores.get(IDB_CONFIG.RECS_STORE).size).toBe(0)
   })
 })
 

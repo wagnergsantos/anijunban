@@ -1,9 +1,9 @@
 # Roadmap — Monetização com Google AdSense, Conteúdo e Consentimento
 
-**Repositório:** wagnergsantos/animatch  
+**Repositório:** wagnergsantos/anijunban  
 **Data:** 23/11/2026  
 **Status (12/12/2026):** `AD1` e `AD2` ✅ concluídas. `AD3` → `AD4` → `AD5` pendentes (Trilha B3: após B1 + tráfego medido); `AD6` condicional (Trilha C).  
-**Objetivo:** Estruturar e adequar o AniMatch para aprovação no Google AdSense, garantindo conformidade com políticas de conteúdo, termos de uso, consentimento de cookies (Consent Mode v2 / LGPD / GDPR) e posicionamento estratégico de anúncios.
+**Objetivo:** Estruturar e adequar o AniJunban para aprovação no Google AdSense, garantindo conformidade com políticas de conteúdo, termos de uso, consentimento de cookies (Consent Mode v2 / LGPD / GDPR) e posicionamento estratégico de anúncios.
 
 ---
 
@@ -18,7 +18,7 @@ O robô do Google AdSense não interage com caixas de busca nem pesquisa usernam
 
 ### Fase AD1 — Conteúdo Indexável & Rastreabilidade (Preparação para Aprovação)
 - [x( **Seções textuais na Landing Page (abaixo da busca)**:
-  - **"Como o AniMatch funciona"**: Explicação detalhada do cálculo de afinidade por gêneros, notas normalizadas e ponderação de formato/origem.
+  - **"Como o AniJunban funciona"**: Explicação detalhada do cálculo de afinidade por gêneros, notas normalizadas e ponderação de formato/origem.
   - **FAQ (Perguntas Frequentes)**: 4 perguntas em texto semântico (privacidade de listas, compatibilidade com AniList/Kitsu/MAL, scores).
   - **Demonstração estática / Exemplo visual**: Card de demonstração de recomendação estática para que o crawler veja um exemplo de resultado mesmo sem executar chamadas de API.
 - [x( **Desacoplar Páginas Legais do Modal**:

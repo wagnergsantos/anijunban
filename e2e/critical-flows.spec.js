@@ -129,7 +129,7 @@ async function mockAnilistSuccess(page) {
   })
 }
 
-test.describe('Fluxos críticos do Animatch', () => {
+test.describe('Fluxos críticos do AniJunban', () => {
   test('carrega tela de login com estilos aplicados e sem erros de runtime', async ({ page }) => {
     const runtimeErrors = []
     page.on('pageerror', (err) => runtimeErrors.push(err.message))

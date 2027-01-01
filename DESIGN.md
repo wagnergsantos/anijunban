@@ -1,15 +1,15 @@
-# Design System — AniMatch
+# Design System — AniJunban
 
 **Atualizado em:** 12/12/2026 (sincronizado com o sistema multi-tema e layout pós-Sprints 0–2)
 
 ## 1. Arquitetura de Temas & Cores
 
-O AniMatch utiliza um sistema **multi-tema** baseado em paletas independentes com `kind` explícito (`'dark'` | `'light'`), definido em [`src/lib/theme.js`](src/lib/theme.js) e estilizado em [`src/index.css`](src/index.css).
+O AniJunban utiliza um sistema **multi-tema** baseado em paletas independentes com `kind` explícito (`'dark'` | `'light'`), definido em [`src/lib/theme.js`](src/lib/theme.js) e estilizado em [`src/index.css`](src/index.css).
 
 - **Atributos aplicados em `<html>`:**
   - `data-palette="<id>"` define os tokens base da paleta (usado também localmente nos cartões de prévia do `ThemePicker`).
   - `data-theme="dark" | "light"` é derivado de `kind`, controla `color-scheme` e fornece os tokens compartilhados dependentes de polaridade (`--match-tier-*`, `--indigo*`, `--subscription-badge*`, `--badge-*`).
-- **Prevenção de Flash (Anti-FOUC):** [`public/theme-init.js`](public/theme-init.js) roda de forma síncrona no `<head>` de [`index.html`](index.html), compatível com a CSP (`script-src 'self'`), lendo `localStorage['animatch_theme']` (com fallback único para `prefers-color-scheme` no primeiro acesso).
+- **Prevenção de Flash (Anti-FOUC):** [`public/theme-init.js`](public/theme-init.js) roda de forma síncrona no `<head>` de [`index.html`](index.html), compatível com a CSP (`script-src 'self'`), lendo `localStorage['anijunban_theme']` (com fallback único para `prefers-color-scheme` no primeiro acesso).
 - **Contrato Automatizado WCAG 2.2 AA:** [`src/lib/theme.contrast.test.js`](src/lib/theme.contrast.test.js) valida no CI que todo tema registrado em `THEMES` declara os 19 tokens obrigatórios e atinge ≥ `4.5:1` para texto/status e ≥ `3.0:1` para `--color-border-strong`.
 
 ### Catálogo de Paletas Atuais

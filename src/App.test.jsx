@@ -214,7 +214,7 @@ describe('App', () => {
     fireEvent.click(syncBtn)
 
     await waitFor(() => {
-      expect(screen.getByRole('dialog', { name: /conta animatch/i })).toBeInTheDocument()
+      expect(screen.getByRole('dialog', { name: /conta anijunban/i })).toBeInTheDocument()
     }, { timeout: 5000 })
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
 
@@ -222,13 +222,13 @@ describe('App', () => {
     fireEvent.click(closeBtn)
 
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: /conta animatch/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole('dialog', { name: /conta anijunban/i })).not.toBeInTheDocument()
     })
   })
 
-  it('pre-fills username from animatch_settings linked_usernames on login screen', async () => {
+  it('pre-fills username from anijunban_settings linked_usernames on login screen', async () => {
     localStorage.setItem(
-      'animatch_settings',
+      'anijunban_settings',
       JSON.stringify({
         default_provider: 'anilist',
         linked_usernames: { anilist: 'cloud_anilist_user', kitsu: '', mal: '' },
@@ -267,14 +267,14 @@ describe('App', () => {
     })
 
     await waitFor(() => {
-      expect(screen.getByRole('dialog', { name: /conta animatch/i })).toBeInTheDocument()
+      expect(screen.getByRole('dialog', { name: /conta anijunban/i })).toBeInTheDocument()
     }, { timeout: 5000 })
 
     const closeBtn = screen.getByRole('button', { name: /fechar/i })
     fireEvent.click(closeBtn)
 
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: /conta animatch/i })).not.toBeInTheDocument()
+      expect(screen.queryByRole('dialog', { name: /conta anijunban/i })).not.toBeInTheDocument()
     })
   })
 
@@ -408,8 +408,8 @@ describe('App', () => {
     expect(screen.getByText(/Frieren: Beyond Journey's End/i)).toBeInTheDocument()
 
     // Does not pollute persistent storage or URL
-    expect(localStorage.getItem('animatch_username')).toBeNull()
-    expect(localStorage.getItem('animatch_recent_users')).toBeNull()
+    expect(localStorage.getItem('anijunban_username')).toBeNull()
+    expect(localStorage.getItem('anijunban_recent_users')).toBeNull()
     expect(window.location.search).not.toContain('user=')
 
     // Exit demo returns cleanly to LoginScreen
@@ -421,7 +421,7 @@ describe('App', () => {
   })
 
   it('preserves existing STORAGE_KEYS.PROVIDER when entering demo mode', async () => {
-    localStorage.setItem('animatch_provider', JSON.stringify('kitsu'))
+    localStorage.setItem('anijunban_provider', JSON.stringify('kitsu'))
     renderApp()
 
     const demoBtn = await screen.findByTestId('try-demo-btn', {}, { timeout: 10000 })
@@ -430,7 +430,7 @@ describe('App', () => {
     await waitFor(() => {
       expect(screen.getByTestId('demo-mode-banner')).toBeInTheDocument()
     })
-    expect(JSON.parse(localStorage.getItem('animatch_provider'))).toBe('kitsu')
+    expect(JSON.parse(localStorage.getItem('anijunban_provider'))).toBe('kitsu')
   })
 })
 

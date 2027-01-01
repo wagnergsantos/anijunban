@@ -24,7 +24,7 @@ Permitir que o usuário escolha entre múltiplos temas visuais (ex.: Náutica Es
 
 - `src/lib/theme.js`: `THEME_COLORS` com `dark`/`light`; `resolveTheme()` trata `system`; `applyThemeToDocument()` aplica `data-theme` e `meta[name="theme-color"(`.
 - `src/hooks/useUserSettings.js:14`: `DEFAULT_SETTINGS.theme = 'dark'`.
-- **Estado duplicado:** além de `settings.theme`, `App.jsx:71`, `SettingsPage.jsx:200-211` e `ThemeToggle.jsx:9-21` leem/gravam `localStorage['animatch_theme'(` (`STORAGE_KEYS.THEME`) de forma independente.
+- **Estado duplicado:** além de `settings.theme`, `App.jsx:71`, `SettingsPage.jsx:200-211` e `ThemeToggle.jsx:9-21` leem/gravam `localStorage['anijunban_theme'(` (`STORAGE_KEYS.THEME`) de forma independente.
 - `src/components/SettingsPage.jsx:628-663`: controle segmentado Claro/Escuro/Sistema.
 - `src/components/ThemeToggle.jsx`: usado em `LoginScreen.jsx:163`, alterna claro/escuro.
 - `index.html`: sem script antes do React → *flash* do tema escuro para quem usa o claro.
@@ -54,20 +54,20 @@ Permitir que o usuário escolha entre múltiplos temas visuais (ex.: Náutica Es
    | `'system'` | `prefers-color-scheme` no momento da migração → `nautical-light` / `nautical-dark` |
    | ausente / inválido | ver ordem de precedência abaixo |
 
-   **Ordem de precedência na migração única** (importante para visitantes: hoje `ThemeToggle` e `SettingsPage` gravam só em `animatch_theme`, enquanto `useUserSettings` lê apenas `animatch_settings`, que pode não existir ou ter o padrão `theme: 'dark'`):
-   1. `animatch_theme` (`STORAGE_KEYS.THEME`), se contiver um valor legado ou id válido;
-   2. `settings.theme` de `animatch_settings` / nuvem, se for um id válido ou valor legado;
+   **Ordem de precedência na migração única** (importante para visitantes: hoje `ThemeToggle` e `SettingsPage` gravam só em `anijunban_theme`, enquanto `useUserSettings` lê apenas `anijunban_settings`, que pode não existir ou ter o padrão `theme: 'dark'`):
+   1. `anijunban_theme` (`STORAGE_KEYS.THEME`), se contiver um valor legado ou id válido;
+   2. `settings.theme` de `anijunban_settings` / nuvem, se for um id válido ou valor legado;
    3. `prefers-color-scheme` (regra de primeiro acesso).
 
-   Para usuários logados, o valor da nuvem prevalece após o login, como já acontece hoje. O valor migrado é gravado de volta (`animatch_settings` e `animatch_theme`) para não repetir a conversão.
+   Para usuários logados, o valor da nuvem prevalece após o login, como já acontece hoje. O valor migrado é gravado de volta (`anijunban_settings` e `anijunban_theme`) para não repetir a conversão.
 4. **CSS:** renomear os blocos de `index.css` para `:root, [data-palette="nautical-dark"(` e `[data-palette="nautical-light"(` (**sem `html`**, ver seção 2). Mover para `[data-theme="dark"(` / `[data-theme="light"(` os tokens que dependem apenas de `kind` (`--match-tier-*`, `--indigo*`, `--subscription-badge*`, `--badge-*`), mantendo o escuro também em `:root`.
 5. **Script anti-flash** em `public/theme-init.js`, carregado de forma **síncrona** no `<head>` de `index.html` com `<script src="/theme-init.js"></script>`, antes do CSS e do bundle. Passa na CSP `script-src 'self'` sem hash.
-   - Lê `localStorage['animatch_theme'(`, aplica `data-palette`/`data-theme` e `theme-color`. Também converte `'dark'`/`'light'` legados; `'system'` resolve com `prefers-color-scheme`.
+   - Lê `localStorage['anijunban_theme'(`, aplica `data-palette`/`data-theme` e `theme-color`. Também converte `'dark'`/`'light'` legados; `'system'` resolve com `prefers-color-scheme`.
    - Contém o mapa mínimo `id → kind/themeColor`, duplicado de `THEMES`. Um teste vitest deve garantir que os dois mapas fiquem sincronizados.
    - Envolver tudo em `try/catch` (localStorage bloqueado não pode quebrar a página).
 6. **Tokens de status em hex:** converter `--color-error`, `--color-success` e `--color-warning` dos temas náuticos (`index.css:30-32`, `148-150`) de `oklch()` para hex, pré-requisito do parser da Fase 3.
 
-**Pronto quando:** comportamento visual idêntico ao atual; testes de `useUserSettings` cobrem a migração dos três valores legados e o caso do visitante que só tem `animatch_theme`; sem flash ao recarregar no tema claro.
+**Pronto quando:** comportamento visual idêntico ao atual; testes de `useUserSettings` cobrem a migração dos três valores legados e o caso do visitante que só tem `anijunban_theme`; sem flash ao recarregar no tema claro.
 
 ### Fase 2 — Tokenização das cores fixas (pré-requisito para paletas não azuladas)
 
@@ -114,7 +114,7 @@ Permitir que o usuário escolha entre múltiplos temas visuais (ex.: Náutica Es
    - Extrair a grade para um componente reutilizável (`ThemePicker`) com variantes `grid` (Configurações) e `compact` (LoginScreen).
 2. **LoginScreen:** substituir o `ThemeToggle` pelo `ThemePicker` em modo `compact`: um botão de ícone que abre um popover com a lista de temas agrupada em Escuros/Claros.
    - Popover acessível: `aria-expanded`/`aria-haspopup`, fecha com `Escape` e clique fora, devolve o foco ao botão.
-   - Persiste pelo mesmo caminho de Configurações (`updateSetting('theme', id)`); visitantes gravam em `animatch_settings` local, e o valor sobe para a nuvem após o login.
+   - Persiste pelo mesmo caminho de Configurações (`updateSetting('theme', id)`); visitantes gravam em `anijunban_settings` local, e o valor sobe para a nuvem após o login.
    - Remover `ThemeToggle.jsx` e `ThemeToggle.test.jsx`.
 3. **i18n** (`pt-BR`, `en`, `ja`), usar a skill `i18n-tools` e `npm run check:i18n`:
    - remover `settings.theme_light`, `settings.theme_dark`, `settings.theme_system`;

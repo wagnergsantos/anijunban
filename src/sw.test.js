@@ -26,7 +26,7 @@ function loadServiceWorker(mocks = {}) {
   }
 
   const selfObj = {
-    location: { origin: 'https://animatch-app.pages.dev' },
+    location: { origin: 'https://anijunban.com' },
     skipWaiting: vi.fn(),
     clients: { claim: vi.fn() },
     addEventListener: (type, fn) => {
@@ -63,7 +63,7 @@ describe('public/sw.js', () => {
     const { listeners } = loadServiceWorker()
     const respondWith = vi.fn()
     listeners.fetch({
-      request: { method: 'GET', url: 'https://animatch-app.pages.dev/api/mal-proxy', mode: 'cors' },
+      request: { method: 'GET', url: 'https://anijunban.com/api/mal-proxy', mode: 'cors' },
       respondWith,
     })
     expect(respondWith).not.toHaveBeenCalled()
@@ -79,7 +79,7 @@ describe('public/sw.js', () => {
     listeners.fetch({
       request: {
         method: 'GET',
-        url: 'https://animatch-app.pages.dev/?user=foo&provider=anilist',
+        url: 'https://anijunban.com/?user=foo&provider=anilist',
         mode: 'navigate',
       },
       respondWith: (p) => {
@@ -96,13 +96,13 @@ describe('public/sw.js', () => {
     const fetchMock = vi.fn()
     const { listeners, cacheStore } = loadServiceWorker({ fetch: fetchMock })
     const cachedAsset = new Response('body{}', { status: 200 })
-    cacheStore.set('https://animatch-app.pages.dev/assets/app.css', cachedAsset)
+    cacheStore.set('https://anijunban.com/assets/app.css', cachedAsset)
 
     let responsePromise
     listeners.fetch({
       request: {
         method: 'GET',
-        url: 'https://animatch-app.pages.dev/assets/app.css',
+        url: 'https://anijunban.com/assets/app.css',
         mode: 'no-cors',
       },
       respondWith: (p) => {

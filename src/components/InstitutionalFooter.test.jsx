@@ -15,7 +15,7 @@ describe('InstitutionalFooter', () => {
     expect(sobreLink).toHaveAttribute('href', '/sobre.html')
     expect(privacidadeLink).toHaveAttribute('href', '/privacidade.html')
     expect(termosLink).toHaveAttribute('href', '/termos.html')
-    expect(githubLink).toHaveAttribute('href', 'https://github.com/wagnergsantos/animatch')
+    expect(githubLink).toHaveAttribute('href', 'https://github.com/wagnergsantos/anijunban')
 
     fireEvent.click(sobreLink)
     expect(onOpenLegalModal).toHaveBeenCalledWith('sobre')

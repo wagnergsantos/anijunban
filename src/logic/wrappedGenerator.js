@@ -225,7 +225,7 @@ export async function renderWrappedCanvas(
     topRecsTitle: labels.topRecsTitle || 'Top 3 Recomendações para Assistir',
     noGenres: labels.noGenres || 'Avalie mais animes para gerar seu perfil de gêneros.',
     noRecs: labels.noRecs || 'Adicione animes à sua lista Planning para ver recomendações.',
-    footer: labels.footer || 'Gerado por AniMatch • Descubra o que assistir baseado no seu gosto real',
+    footer: labels.footer || 'Gerado por AniJunban • Descubra o que assistir baseado no seu gosto real',
     matchLabel: labels.matchLabel || 'Match',
   }
 
@@ -259,7 +259,7 @@ export async function renderWrappedCanvas(
   // 2. Header
   ctx.fillStyle = '#818cf8'
   ctx.font = '700 15px system-ui, -apple-system, sans-serif'
-  ctx.fillText('✨ ANIMATCH WRAPPED', 48, 58)
+  ctx.fillText('✨ ANIJUNBAN WRAPPED', 48, 58)
 
   ctx.fillStyle = '#f8fafc'
   ctx.font = '800 30px system-ui, -apple-system, sans-serif'
@@ -509,7 +509,7 @@ export function canvasToPngBlob(canvas) {
   })
 }
 
-export async function downloadWrappedPng(canvas, filename = 'animatch-wrapped.png') {
+export async function downloadWrappedPng(canvas, filename = 'anijunban-wrapped.png') {
   const blob = await canvasToPngBlob(canvas)
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')

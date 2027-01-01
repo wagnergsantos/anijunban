@@ -45,3 +45,7 @@ docs/animatch-revisao-consolidada.md
 # Playwright E2E
 playwright-report/
 test-results/
+
+# Python bytecode
+__pycache__/
+*.pyc

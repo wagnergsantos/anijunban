@@ -348,9 +348,9 @@ describe('kitsuFetchAll', () => {
 
 describe('clearKitsuCache', () => {
   it('removes correct localStorage key', () => {
-    localStorage.setItem('animatch_kitsu_cache_user', 'data')
+    localStorage.setItem('anijunban_kitsu_cache_user', 'data')
     clearKitsuCache('user')
-    expect(localStorage.getItem('animatch_kitsu_cache_user')).toBeNull()
+    expect(localStorage.getItem('anijunban_kitsu_cache_user')).toBeNull()
   })
 })
 

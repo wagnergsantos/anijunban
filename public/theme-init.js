@@ -16,7 +16,7 @@
       return DEFAULT_THEME
     }
 
-    var saved = window.localStorage ? window.localStorage.getItem('animatch_theme') : null
+    var saved = window.localStorage ? window.localStorage.getItem('anijunban_theme') : null
     var resolved = DEFAULT_THEME
 
     if (saved && Object.prototype.hasOwnProperty.call(THEMES, saved)) {

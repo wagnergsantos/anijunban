@@ -343,13 +343,13 @@ export default function RecommendationGrid({
 
   return (
     <section className="recommendation-grid" data-testid="recommendation-grid">
+      {renderSegmentedControl()}
+
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {isLoadingMore
           ? t('recommendationGrid.srLoading')
           : t('recommendationGrid.srCount', { count: deferredCount })}
       </p>
-
-      {renderSegmentedControl()}
 
       {isForYouCurated ? (
         <>

@@ -1,29 +1,30 @@
 export const STORAGE_KEYS = Object.freeze({
-  SETTINGS: 'animatch_settings',
-  USERNAME: 'animatch_username',
-  PROVIDER: 'animatch_provider',
-  RECENT_USERS: 'animatch_recent_users',
-  SEARCH_HISTORY: 'animatch_search_history',
-  THEME: 'animatch_theme',
-  LANG: 'animatch_lang',
-  VIEW_MODE: 'animatch_view_mode',
-  RECOMMENDATION_VIEW: 'animatch_rec_view',
-  SUBSCRIPTIONS: 'animatch_subscriptions',
-  STREAMING_BOOST: 'animatch_streaming_boost',
-  GENRE_SORT_MODE: 'animatch_genre_sort_mode',
-  CACHE_INDEX: 'animatch_cache_index',
+  SETTINGS: 'anijunban_settings',
+  USERNAME: 'anijunban_username',
+  PROVIDER: 'anijunban_provider',
+  RECENT_USERS: 'anijunban_recent_users',
+  SEARCH_HISTORY: 'anijunban_search_history',
+  THEME: 'anijunban_theme',
+  LANG: 'anijunban_lang',
+  VIEW_MODE: 'anijunban_view_mode',
+  RECOMMENDATION_VIEW: 'anijunban_rec_view',
+  SUBSCRIPTIONS: 'anijunban_subscriptions',
+  STREAMING_BOOST: 'anijunban_streaming_boost',
+  GENRE_SORT_MODE: 'anijunban_genre_sort_mode',
+  CACHE_INDEX: 'anijunban_cache_index',
 })
 
 export const CACHE_PREFIXES = Object.freeze({
-  ANILIST: 'animatch_cache_',
-  KITSU: 'animatch_kitsu_cache_',
-  MAL: 'animatch_mal_cache_',
-  ENSEMBLE: 'animatch_ensemble_cache_',
+  ANILIST: 'anijunban_cache_',
+  KITSU: 'anijunban_kitsu_cache_',
+  MAL: 'anijunban_mal_cache_',
+  ENSEMBLE: 'anijunban_ensemble_cache_',
 })
 
 export const IDB_CONFIG = Object.freeze({
-  DB_NAME: 'animatch_db',
+  DB_NAME: 'anijunban_db',
   STORE_NAME: 'anime_lists',
+  RECS_STORE: 'recommendations',
 })
 
 export const KNOWN_LOCAL_STORAGE_KEYS = Object.freeze(Object.values(STORAGE_KEYS))

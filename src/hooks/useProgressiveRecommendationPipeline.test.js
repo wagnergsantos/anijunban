@@ -1,6 +1,8 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
 import { useProgressiveRecommendationPipeline } from './useProgressiveRecommendationPipeline.js'
+import { RECOMMENDER_VERSION } from '../logic/recommender.js'
+import { clearPerfMarks } from '../lib/perfMarks.js'
 
 describe('useProgressiveRecommendationPipeline', () => {
   const mockEntries = [
@@ -333,5 +335,347 @@ describe('useProgressiveRecommendationPipeline', () => {
     expect(renders).toBe(rendersAfterSettle)
     expect(result.current.recommendations.length).toBe(25)
     expect(result.current.isLoadingMore).toBe(false)
+  })
+})
+
+function createPipelineFakeIndexedDB() {
+  const stores = new Map()
+  let currentVersion = 0
+
+  const createObjectStoreInstance = (name) => {
+    if (!stores.has(name)) {
+      stores.set(name, new Map())
+    }
+    const map = stores.get(name)
+
+    return {
+      get(key) {
+        const req = { result: undefined, onsuccess: null, onerror: null }
+        queueMicrotask(() => {
+          req.result = map.get(key)
+          req.onsuccess?.({ target: req })
+        })
+        return req
+      },
+      put(record) {
+        const req = { result: record.cacheKey, onsuccess: null, onerror: null }
+        map.set(record.cacheKey, record)
+        queueMicrotask(() => {
+          req.onsuccess?.({ target: req })
+        })
+        return req
+      },
+      delete(key) {
+        const req = { result: undefined, onsuccess: null, onerror: null }
+        map.delete(key)
+        queueMicrotask(() => {
+          req.onsuccess?.({ target: req })
+        })
+        return req
+      },
+      clear() {
+        const req = { result: undefined, onsuccess: null, onerror: null }
+        map.clear()
+        queueMicrotask(() => {
+          req.onsuccess?.({ target: req })
+        })
+        return req
+      },
+      getAll() {
+        const req = { result: [], onsuccess: null, onerror: null }
+        queueMicrotask(() => {
+          req.result = Array.from(map.values())
+          req.onsuccess?.({ target: req })
+        })
+        return req
+      },
+    }
+  }
+
+  return {
+    _stores: stores,
+    open(_name, version = 1) {
+      const req = {
+        result: null,
+        onupgradeneeded: null,
+        onsuccess: null,
+        onerror: null,
+      }
+      queueMicrotask(() => {
+        const db = {
+          objectStoreNames: {
+            contains: (name) => stores.has(name),
+          },
+          createObjectStore: (name) => createObjectStoreInstance(name),
+          transaction: () => ({
+            objectStore: (name) => createObjectStoreInstance(name),
+          }),
+        }
+        req.result = db
+        if (version > currentVersion) {
+          currentVersion = version
+          req.onupgradeneeded?.({ target: req })
+        }
+        req.onsuccess?.({ target: req })
+      })
+      return req
+    },
+  }
+}
+
+describe('useProgressiveRecommendationPipeline — A3 (Cache IDB)', () => {
+  const buildDataset = (planningCount = 25) => {
+    const completed = {
+      id: 1,
+      media: { id: 101, title: { english: 'Base 1' }, genres: ['Action'] },
+      status: 'COMPLETED',
+      score: 9,
+      progress: 12,
+    }
+    const planning = Array.from({ length: planningCount }, (_, i) => ({
+      id: 200 + i,
+      media: {
+        id: 1000 + i,
+        title: { english: `Planning Anime ${i + 1}`, romaji: `Planning Anime ${i + 1}` },
+        genres: ['Action'],
+        format: i % 2 === 0 ? 'TV' : 'MOVIE',
+        seasonYear: i % 2 === 0 ? 2024 : 2022,
+        status: 'FINISHED',
+        averageScore: 75,
+      },
+      status: 'PLANNING',
+      score: 0,
+      progress: 0,
+    }))
+    return [completed, ...planning]
+  }
+
+  let fakeIdb
+
+  beforeEach(() => {
+    clearPerfMarks()
+    fakeIdb = createPipelineFakeIndexedDB()
+    vi.stubGlobal('indexedDB', fakeIdb)
+    if (typeof window !== 'undefined') {
+      window.indexedDB = fakeIdb
+    }
+  })
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    if (typeof window !== 'undefined') {
+      delete window.indexedDB
+    }
+    clearPerfMarks()
+  })
+
+  it('hit de cache elimina Phase 2 (verificado via perfMarks)', async () => {
+    const entries = buildDataset(25)
+
+    // 1ª montagem: miss -> executa Phase 2 e grava no IDB
+    const first = renderHook(() =>
+      useProgressiveRecommendationPipeline({ entries, batchSize: 5 })
+    )
+    await waitFor(() => {
+      expect(first.result.current.recommendations.length).toBe(25)
+      expect(first.result.current.isLoadingMore).toBe(false)
+    })
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBeGreaterThan(0)
+    await waitFor(() => {
+      expect(fakeIdb._stores.get('recommendations')?.size).toBe(1)
+    })
+    first.unmount()
+
+    clearPerfMarks()
+
+    // 2ª montagem: hit -> exibe 25 itens sem executar Phase 2
+    const second = renderHook(() =>
+      useProgressiveRecommendationPipeline({ entries, batchSize: 5 })
+    )
+    await waitFor(() => {
+      expect(second.result.current.recommendations.length).toBe(25)
+      expect(second.result.current.isLoadingMore).toBe(false)
+    })
+
+    expect(performance.getEntriesByName('anijunban:recsCache:hit').length).toBe(1)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBe(0)
+  })
+
+  it('adicionar 1 anime à lista ou bump de RECOMMENDER_VERSION gera cache miss', async () => {
+    const entries = buildDataset(25)
+
+    const first = renderHook(() =>
+      useProgressiveRecommendationPipeline({ entries, batchSize: 5 })
+    )
+    await waitFor(() => {
+      expect(first.result.current.recommendations.length).toBe(25)
+      expect(fakeIdb._stores.get('recommendations')?.size).toBe(1)
+    })
+    first.unmount()
+
+    // Adicionar 1 anime à lista -> miss e executa Phase 2
+    clearPerfMarks()
+    const expandedEntries = buildDataset(26)
+    const withAddedAnime = renderHook(() =>
+      useProgressiveRecommendationPipeline({ entries: expandedEntries, batchSize: 5 })
+    )
+    await waitFor(() => {
+      expect(withAddedAnime.result.current.recommendations.length).toBe(26)
+      expect(withAddedAnime.result.current.isLoadingMore).toBe(false)
+    })
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBeGreaterThan(0)
+    withAddedAnime.unmount()
+
+    // Bump de RECOMMENDER_VERSION -> miss e executa Phase 2
+    clearPerfMarks()
+    const withBumpedVersion = renderHook(() =>
+      useProgressiveRecommendationPipeline({
+        entries,
+        batchSize: 5,
+        recommenderVersion: RECOMMENDER_VERSION + 1,
+      })
+    )
+    await waitFor(() => {
+      expect(withBumpedVersion.result.current.recommendations.length).toBe(25)
+      expect(withBumpedVersion.result.current.isLoadingMore).toBe(false)
+    })
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBeGreaterThan(0)
+  })
+
+  it('trocar filtro de formato, ano ou busca dá hit e filtra em memória', async () => {
+    const entries = buildDataset(25)
+
+    // Aquece cache sem filtros secundários
+    const warmup = renderHook(() =>
+      useProgressiveRecommendationPipeline({ entries, batchSize: 5 })
+    )
+    await waitFor(() => {
+      expect(warmup.result.current.recommendations.length).toBe(25)
+      expect(fakeIdb._stores.get('recommendations')?.size).toBe(1)
+    })
+
+    // Troca filtros em instância montada: não deve re-executar Phase 2
+    clearPerfMarks()
+    warmup.rerender()
+    warmup.unmount()
+
+    // Nova instância já com filtros secundários diferentes -> hit no mesmo cacheKey + filtro em memória
+    const filteredHook = renderHook(
+      ({ selectedFormat, selectedYear, searchQuery }) =>
+        useProgressiveRecommendationPipeline({
+          entries,
+          batchSize: 5,
+          selectedFormat,
+          selectedYear,
+          searchQuery,
+        }),
+      {
+        initialProps: {
+          selectedFormat: 'MOVIE',
+          selectedYear: 'ALL',
+          searchQuery: '',
+        },
+      }
+    )
+
+    await waitFor(() => {
+      expect(filteredHook.result.current.isLoadingMore).toBe(false)
+      expect(filteredHook.result.current.recommendations.length).toBe(12)
+    })
+    expect(filteredHook.result.current.recommendations.every((r) => r.format === 'MOVIE')).toBe(true)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBe(0)
+
+    filteredHook.rerender({
+      selectedFormat: 'TV',
+      selectedYear: '2024',
+      searchQuery: 'Planning Anime 1',
+    })
+
+    await waitFor(() => {
+      expect(filteredHook.result.current.recommendations.length).toBeGreaterThan(0)
+    })
+    expect(
+      filteredHook.result.current.recommendations.every(
+        (r) => r.format === 'TV' && Number(r.year) === 2024 && r.title.includes('Planning Anime 1')
+      )
+    ).toBe(true)
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBe(0)
+  })
+
+  it('faz fallback transparente para Phase 2 quando IDB está indisponível', async () => {
+    vi.stubGlobal('indexedDB', undefined)
+    if (typeof window !== 'undefined') {
+      delete window.indexedDB
+    }
+
+    const entries = buildDataset(25)
+    const { result } = renderHook(() =>
+      useProgressiveRecommendationPipeline({ entries, batchSize: 5 })
+    )
+
+    await waitFor(() => {
+      expect(result.current.recommendations.length).toBe(25)
+      expect(result.current.isLoadingMore).toBe(false)
+    })
+    expect(result.current.error).toBeNull()
+    expect(performance.getEntriesByName('anijunban:phase2').length).toBeGreaterThan(0)
+  })
+
+  it('descarta resultado tardio de cache se Phase 2 vencer a corrida (settledRef)', async () => {
+    const entries = buildDataset(25)
+    const staleCacheId = 999999
+    const slowFakeIdb = {
+      open(_name, _version = 2) {
+        const req = { result: null, onupgradeneeded: null, onsuccess: null, onerror: null }
+        setTimeout(() => {
+          const db = {
+            objectStoreNames: { contains: () => true },
+            transaction: () => ({
+              objectStore: () => ({
+                get() {
+                  const getReq = { result: undefined, onsuccess: null, onerror: null }
+                  setTimeout(() => {
+                    getReq.result = {
+                      cacheKey: 'any',
+                      value: [{ id: staleCacheId, title: 'Stale', predictedScore: 10 }],
+                      timestamp: Date.now(),
+                    }
+                    getReq.onsuccess?.({ target: getReq })
+                  }, 120)
+                  return getReq
+                },
+                put() {
+                  return { onsuccess: null, onerror: null }
+                },
+                getAll() {
+                  return { result: [], onsuccess: null, onerror: null }
+                },
+              }),
+            }),
+          }
+          req.result = db
+          req.onsuccess?.({ target: req })
+        }, 0)
+        return req
+      },
+    }
+    vi.stubGlobal('indexedDB', slowFakeIdb)
+    if (typeof window !== 'undefined') {
+      window.indexedDB = slowFakeIdb
+    }
+
+    const { result } = renderHook(() =>
+      useProgressiveRecommendationPipeline({ entries, batchSize: 5 })
+    )
+
+    await waitFor(() => {
+      expect(result.current.recommendations.length).toBe(25)
+      expect(result.current.isLoadingMore).toBe(false)
+    })
+
+    // Aguarda leitura lenta do IDB concluir e garante que não sobrescreveu Phase 2
+    await new Promise((r) => setTimeout(r, 150))
+    expect(result.current.recommendations.length).toBe(25)
+    expect(result.current.recommendations.some((r) => r.id === staleCacheId)).toBe(false)
   })
 })

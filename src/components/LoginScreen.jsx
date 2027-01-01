@@ -94,8 +94,8 @@ export default function LoginScreen({
       {/* 1. Barra de Navegação Superior */}
       <header className={styles['top-nav']}>
         <a href="/" className={styles['brand-logo']}>
-          <img src="/favicon.svg" alt="AniMatch Logo" className={styles['brand-icon']} />
-          <span className={styles['brand-text']}>AniMatch</span>
+          <img src="/favicon.svg" alt="AniJunban Logo" className={styles['brand-icon']} />
+          <span className={styles['brand-text']}>AniJunban</span>
         </a>
 
         <div className={styles['top-nav-actions']}>
@@ -210,7 +210,7 @@ export default function LoginScreen({
 
       {/* Conteúdo Principal */}
       <main className={styles['content-wrapper']}>
-        {/* 3. Como o AniMatch funciona & Os três cards */}
+        {/* 3. Como o AniJunban funciona & Os três cards */}
         <section aria-labelledby="how-it-works-title">
           <div className={styles['section-header']}>
             <h2 id="how-it-works-title" className={styles['section-title']}>{t('landing.how_title')}</h2>
@@ -480,7 +480,7 @@ export default function LoginScreen({
           </div>
         </section>
 
-        {/* 5. Experimente o AniMatch (Search Box Neon) */}
+        {/* 5. Experimente o AniJunban (Search Box Neon) */}
         <section ref={experimentRef} className={styles['experiment-box']} aria-labelledby="experiment-title">
           <h2 id="experiment-title" className={styles['experiment-title']}>{t('landing.experiment_title')}</h2>
           <p className={styles['experiment-subtitle']}>

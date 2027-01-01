@@ -107,7 +107,7 @@ describe("fetchUserEntries", () => {
       { status: "PLANNING", media: { id: 77, title: { english: "Cloud Anime" } } },
     ]
     localStorage.setItem(
-      "animatch_settings",
+      "anijunban_settings",
       JSON.stringify({ linked_usernames: { anilist: "CloudUser" } })
     )
     getAuthenticatedUserId.mockResolvedValue("user-abc")
@@ -131,7 +131,7 @@ describe("fetchUserEntries", () => {
       { status: "PLANNING", media: { id: 88, title: { english: "Net Anime" } } },
     ]
     localStorage.setItem(
-      "animatch_settings",
+      "anijunban_settings",
       JSON.stringify({ linked_usernames: { anilist: "SyncUser" } })
     )
     getAuthenticatedUserId.mockResolvedValue("user-xyz")
@@ -152,7 +152,7 @@ describe("fetchUserEntries", () => {
       { status: "PLANNING", media: { id: 89, title: { english: "Friend Anime" } } },
     ]
     localStorage.setItem(
-      "animatch_settings",
+      "anijunban_settings",
       JSON.stringify({ linked_usernames: { anilist: "myownaccount" } })
     )
     getAuthenticatedUserId.mockResolvedValue("user-xyz")

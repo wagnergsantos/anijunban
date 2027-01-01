@@ -11,7 +11,7 @@ vi.mock('../../supabase.js', () => ({
 import { malFetchAll, clearMalCache } from './mal.js'
 import { UserNotFoundError, RetryableError, RateLimitError } from '../errors.js'
 
-const CACHE_PREFIX = 'animatch_mal_cache_'
+const CACHE_PREFIX = 'anijunban_mal_cache_'
 
 function makeEntry(overrides = {}) {
   return {

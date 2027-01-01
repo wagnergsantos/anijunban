@@ -15,7 +15,7 @@ describe('LegalModal', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument()
 
     // 3 tabs present
-    const aboutTab = screen.getByRole('tab', { name: /Sobre o AniMatch/i })
+    const aboutTab = screen.getByRole('tab', { name: /Sobre o AniJunban/i })
     const privacyTab = screen.getByRole('tab', { name: /Política de Privacidade/i })
     const termsTab = screen.getByRole('tab', { name: /Termos de Uso/i })
     expect(aboutTab).toBeInTheDocument()
@@ -23,7 +23,7 @@ describe('LegalModal', () => {
     expect(termsTab).toBeInTheDocument()
 
     // Initially on "Sobre" tab
-    expect(screen.getByRole('heading', { name: /1\. O que é o AniMatch/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /1\. O que é o AniJunban/i })).toBeInTheDocument()
     expect(screen.getAllByText(/AniList, Kitsu e MyAnimeList/i).length).toBeGreaterThanOrEqual(1)
 
     // Switch to "Privacidade" tab

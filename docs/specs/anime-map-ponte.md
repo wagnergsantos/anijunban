@@ -1,12 +1,12 @@
-# AniMatch: especificação técnica consolidada (v2.1)
+# AniJunban: especificação técnica consolidada (v2.1)
 
-*Identidade, franquias, enriquecimento TMDB e integração Simkl · 01/12/2026 · Projeto `wagnergsantos/animatch`*
+*Identidade, franquias, enriquecimento TMDB e integração Simkl · 01/12/2026 · Projeto `wagnergsantos/anijunban`*
 
 **Status.** Especificação para implementação (`[SPEC PRONTA]`). Fases 1+2 (`MAP P1+P2`) = primeiro item da Trilha C; Fase 3 (TMDB) ❌ descartada; Fase 4 (Simkl, `#57`) condicional. Itens marcados como “confirmar” dependem de verificação na fonte oficial e não devem ser tratados como fatos. A v2.1 integra as correções da revisão da v2; a seção 11 lista o que mudou.
 
 ## 1. Objetivo e fases
 
-O AniMatch ganha quatro capacidades, de forma incremental:
+O AniJunban ganha quatro capacidades, de forma incremental:
 
 1. **Identidade entre provedores:** reconhecer a mesma obra em AniList, MyAnimeList (MAL) e Kitsu.
 2. **Franquias:** agrupar obras relacionadas no grid sem confundir identidade de obra com pertencimento a uma franquia.
@@ -317,7 +317,7 @@ Referência inválida vira `null` e vai ao relatório; nunca aborta a geração.
 - Região padrão `BR`, configurável nas preferências (localStorage), validada contra uma lista fixa de códigos ISO 3166-1.
 - Bloco no drawer com três grupos: **Assinatura** (`flatrate`), **Grátis** (`free` e `ads`) e **Alugar ou comprar** (`rent` e `buy`, recolhido). Sem dados para a região: “Sem dados de streaming para esta região”.
 
-**Atribuição e licença.** TMDB: logo aprovado, sem alteração, e o aviso de que o produto usa a API do TMDB mas não é endossado nem certificado por ele, na página de créditos. O uso é gratuito para fins não comerciais; se o AniMatch for monetizado, é preciso um acordo comercial. JustWatch: o texto “Dados de streaming por JustWatch” fica visível no próprio bloco, ao lado do dado.
+**Atribuição e licença.** TMDB: logo aprovado, sem alteração, e o aviso de que o produto usa a API do TMDB mas não é endossado nem certificado por ele, na página de créditos. O uso é gratuito para fins não comerciais; se o AniJunban for monetizado, é preciso um acordo comercial. JustWatch: o texto “Dados de streaming por JustWatch” fica visível no próprio bloco, ao lado do dado.
 
 ### 5.5 Testes e aceite
 
@@ -349,7 +349,7 @@ Importar, **somente leitura**, a lista de anime do usuário (status, nota e prog
 
 Devolve `ProviderEntry` (Apêndice A) e usa só a seção `anime`.
 
-| Simkl | AniMatch |
+| Simkl | AniJunban |
 | --- | --- |
 | `watching` | em andamento |
 | `plantowatch` | planejado |
@@ -401,7 +401,7 @@ Se os patches 3 e 4 ficarem pequenos, juntar em um só. Commits no padrão do pr
 | Branch protection na `main` bloqueando `git push` da Action | Conferir regras da `main` antes do primeiro agendamento; usar `concurrency` no workflow para evitar corrida |
 | Cache do `anime-map.json` no Cloudflare Pages | Conferir `ETag` e `Cache-Control` no primeiro deploy; se o Pages cachear demais, `public/_headers` com `/data/*` e `Cache-Control: public, max-age=0, must-revalidate` |
 | Cobertura de TMDB (40%) e de streaming de anime no Brasil | UI trata “sem TMDB”; teste manual com 5 a 10 títulos |
-| Licença do TMDB (uso não comercial) | Revisar se o AniMatch for monetizado |
+| Licença do TMDB (uso não comercial) | Revisar se o AniJunban for monetizado |
 | Simkl: documentação, timestamp e token | Validar na fonte oficial; `updatedAt` nulo sem data de modificação; CSP e cuidados com XSS |
 
 ## 9. Checklist de aceite

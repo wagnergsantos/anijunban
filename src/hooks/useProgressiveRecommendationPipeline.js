@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
+  RECOMMENDER_VERSION,
   buildTasteProfile,
   scoreRecommendations,
   resolveYear,
@@ -7,6 +8,11 @@ import {
   filterRecommendationGenres,
 } from '../logic/recommender.js'
 import { applyStreamingBoost, matchesUserSubscriptions } from '../logic/streaming.js'
+import {
+  buildRecommendationCacheKey,
+  readRecommendationCache,
+  writeRecommendationCache,
+} from '../cache/recommendationCache.js'
 import { mark, measure } from '../lib/perfMarks.js'
 
 /**
@@ -29,9 +35,60 @@ function buildEntriesSignature(list) {
   let sig = `${list.length}`
   for (const e of list) {
     const m = e?.media
-    sig += `|${m?.id ?? e?.id}:${e?.status}:${e?.score ?? ''}:${m?.averageScore ?? ''}:${m?.status ?? ''}:${e?.planningProviders?.length ?? 0}`
+    sig += `|${m?.id ?? e?.id}:${e?.status}:${e?.score ?? ''}:${e?.progress ?? ''}:${m?.averageScore ?? ''}:${m?.status ?? ''}:${e?.planningProviders?.length ?? 0}`
   }
   return sig
+}
+
+function enrichRecommendations(recs, sourcePlanningEntries) {
+  const planningMap = new Map()
+  for (const e of sourcePlanningEntries) {
+    if (e.media?.id != null) planningMap.set(e.media.id, e)
+    if (e.id != null) planningMap.set(e.id, e)
+  }
+
+  return recs.map((r) => {
+    const match = planningMap.get(r.id)
+    const seasonYear = r.seasonYear ?? match?.seasonYear ?? match?.media?.seasonYear
+    const startDate = r.startDate ?? match?.startDate ?? match?.media?.startDate
+    const year = resolveYear(r) ?? resolveYear(match)
+    const status = r.status ?? match?.media?.status
+    const titleObj = r.titleObj ?? match?.media?.title ?? match?.titleObj
+    const title = r.title ?? match?.media?.title?.english ?? match?.media?.title?.romaji
+    const streamingLinks = r.streamingLinks ?? match?.streamingLinks ?? match?.media?.streamingLinks
+    const planningProviders = r.planningProviders ?? match?.planningProviders ?? []
+    const sourceProviders = r.sourceProviders ?? match?.sourceProviders ?? []
+    const providerUrls = r.providerUrls ?? match?.providerUrls ?? match?.media?.providerUrls ?? {}
+    return {
+      ...r,
+      seasonYear,
+      startDate,
+      year,
+      status,
+      titleObj,
+      title,
+      streamingLinks,
+      planningProviders,
+      sourceProviders,
+      providerUrls,
+    }
+  })
+}
+
+function computePhase1Base(planningList, profile, selectedFilterGenre, recommenderOptions) {
+  if (!planningList || planningList.length === 0) return EMPTY_ARRAY
+  mark('phase1:start')
+  const firstBatch = planningList.slice(0, Math.min(100, planningList.length))
+  let recs = scoreRecommendations(
+    firstBatch,
+    profile,
+    selectedFilterGenre,
+    recommenderOptions
+  )
+  recs = enrichRecommendations(recs, planningList)
+  mark('phase1:end')
+  measure('phase1', 'phase1:start', 'phase1:end')
+  return recs
 }
 
 export const INITIAL_BATCH_SIZE = 15
@@ -50,6 +107,7 @@ export function useProgressiveRecommendationPipeline({
   isSeasonOnly = false,
   currentYear = new Date().getFullYear(),
   recommenderOptions = EMPTY_OBJECT,
+  recommenderVersion = RECOMMENDER_VERSION,
   batchSize = INITIAL_BATCH_SIZE,
   onLoadComplete = null,
 } = EMPTY_OBJECT) {
@@ -126,43 +184,7 @@ export function useProgressiveRecommendationPipeline({
     return Array.from(set).sort((a, b) => b - a)
   }, [planningEntries])
 
-  // Função auxiliar para enriquecer recomendações
-  const enrichRecommendations = (recs, sourcePlanningEntries) => {
-    const planningMap = new Map()
-    for (const e of sourcePlanningEntries) {
-      if (e.media?.id != null) planningMap.set(e.media.id, e)
-      if (e.id != null) planningMap.set(e.id, e)
-    }
-
-    return recs.map((r) => {
-      const match = planningMap.get(r.id)
-      const seasonYear = r.seasonYear ?? match?.seasonYear ?? match?.media?.seasonYear
-      const startDate = r.startDate ?? match?.startDate ?? match?.media?.startDate
-      const year = resolveYear(r) ?? resolveYear(match)
-      const status = r.status ?? match?.media?.status
-      const titleObj = r.titleObj ?? match?.media?.title ?? match?.titleObj
-      const title = r.title ?? match?.media?.title?.english ?? match?.media?.title?.romaji
-      const streamingLinks = r.streamingLinks ?? match?.streamingLinks ?? match?.media?.streamingLinks
-      const planningProviders = r.planningProviders ?? match?.planningProviders ?? []
-      const sourceProviders = r.sourceProviders ?? match?.sourceProviders ?? []
-      const providerUrls = r.providerUrls ?? match?.providerUrls ?? match?.media?.providerUrls ?? {}
-      return {
-        ...r,
-        seasonYear,
-        startDate,
-        year,
-        status,
-        titleObj,
-        title,
-        streamingLinks,
-        planningProviders,
-        sourceProviders,
-        providerUrls,
-      }
-    })
-  }
-
-  // Função auxiliar para aplicar filtros
+  // Função auxiliar para aplicar filtros em memória sobre a base pontuada
   const applyFilters = useMemo(
     () =>
       (recs) => {
@@ -236,130 +258,147 @@ export function useProgressiveRecommendationPipeline({
     ]
   )
 
-  const computePhase1 = (planningList, profile) => {
-    if (!planningList || planningList.length === 0) return EMPTY_ARRAY
-    mark('phase1:start')
-    const firstBatch = planningList.slice(0, Math.min(100, planningList.length))
-    let recs = scoreRecommendations(
-      firstBatch,
-      profile,
+  const applyFiltersRef = useRef(applyFilters)
+  applyFiltersRef.current = applyFilters
+
+  const cacheKey = useMemo(
+    () =>
+      buildRecommendationCacheKey({
+        scope: activeScope,
+        entries: safeEntries,
+        recommenderVersion,
+        recommenderOptions,
+        genre: selectedFilterGenre,
+      }),
+    [activeScope, safeEntries, recommenderVersion, recommenderOptions, selectedFilterGenre]
+  )
+
+  // Base pontuada enriquecida (sem filtros secundários nem boosts voláteis)
+  const initialPhase1Ref = useRef(null)
+  const [baseState, setBaseState] = useState(() => {
+    if (!planningEntries || planningEntries.length === 0) {
+      return { items: EMPTY_ARRAY, isPartial: false }
+    }
+    const items = computePhase1Base(
+      planningEntries,
+      tasteProfile,
       selectedFilterGenre,
       recommenderOptions
     )
-    recs = enrichRecommendations(recs, planningList)
-    recs = applyFilters(recs)
-    const result = recs.slice(0, batchSize)
-    mark('phase1:end')
-    measure('phase1', 'phase1:start', 'phase1:end')
-    return result
-  }
+    const isPartial =
+      planningEntries.length > batchSize ||
+      planningEntries.length > Math.min(100, planningEntries.length)
+    initialPhase1Ref.current = { key: cacheKey, items }
+    return { items, isPartial }
+  })
 
-  // Phase 1 data
-  const [recommendations, setRecommendations] = useState(() =>
-    computePhase1(planningEntries, tasteProfile)
-  )
   const [isLoadingMore, setIsLoadingMore] = useState(() =>
-    planningEntries.length > batchSize
+    planningEntries.length > batchSize ||
+    planningEntries.length > Math.min(100, planningEntries.length)
   )
   const [error, setError] = useState(null)
   const timeoutRef = useRef(null)
+  const settledRef = useRef(false)
 
-  // Phase 1 + Phase 2: Progressive scoring
+  const recommendations = useMemo(() => {
+    if (!baseState.items || baseState.items.length === 0) return EMPTY_ARRAY
+    const filtered = applyFilters(baseState.items)
+    return baseState.isPartial ? filtered.slice(0, batchSize) : filtered
+  }, [baseState, applyFilters, batchSize])
+
+  // Phase 1 + Cache IDB + Phase 2: Progressive scoring
   useEffect(() => {
-    // Cleanup previous timeout
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current)
     }
 
     if (!planningEntries || planningEntries.length === 0) {
-      setRecommendations((prev) => (prev.length === 0 ? prev : EMPTY_ARRAY))
+      setBaseState((prev) =>
+        prev.items.length === 0 && !prev.isPartial ? prev : { items: EMPTY_ARRAY, isPartial: false }
+      )
       setIsLoadingMore((prev) => (prev ? false : prev))
       return
     }
 
+    let cancelled = false
+    settledRef.current = false
+
     try {
-      // ===== PHASE 1: Instant (< 200ms) =====
-      // Score apenas dos primeiros 100 animes (para ter 15 bons no top)
-      mark('phase1:start')
-      const firstBatchPlanningEntries = planningEntries.slice(
-        0,
-        Math.min(100, planningEntries.length)
-      )
-
-      let phase1Recs = scoreRecommendations(
-        firstBatchPlanningEntries,
-        tasteProfile,
-        selectedFilterGenre,
-        recommenderOptions
-      )
-
-      // Enrich e filtrar
-      phase1Recs = enrichRecommendations(phase1Recs, planningEntries)
-      phase1Recs = applyFilters(phase1Recs)
-
-      // Pega só os N primeiros (default: 15)
-      const batchRecs = phase1Recs.slice(0, batchSize)
-      mark('phase1:end')
-      measure('phase1', 'phase1:start', 'phase1:end')
-
-      setRecommendations((prev) => {
-        if (prev === batchRecs) return prev
-        if (
-          prev.length === batchRecs.length &&
-          prev.every((item, idx) => item.id === batchRecs[idx]?.id && item.predictedScore === batchRecs[idx]?.predictedScore)
-        ) {
-          return prev
-        }
-        return batchRecs
-      })
-
+      const firstBatchSize = Math.min(100, planningEntries.length)
       const hasMoreToLoad =
-        planningEntries.length > batchSize ||
-        planningEntries.length > firstBatchPlanningEntries.length
+        planningEntries.length > batchSize || planningEntries.length > firstBatchSize
+
+      let phase1Base
+      if (initialPhase1Ref.current && initialPhase1Ref.current.key === cacheKey) {
+        phase1Base = initialPhase1Ref.current.items
+        initialPhase1Ref.current = null
+      } else {
+        initialPhase1Ref.current = null
+        phase1Base = computePhase1Base(
+          planningEntries,
+          tasteProfile,
+          selectedFilterGenre,
+          recommenderOptions
+        )
+        setBaseState({ items: phase1Base, isPartial: hasMoreToLoad })
+      }
 
       setIsLoadingMore((prev) => (prev !== hasMoreToLoad ? hasMoreToLoad : prev))
       setError(null)
 
       if (!hasMoreToLoad) {
-        onLoadCompleteRef.current?.(batchRecs)
+        onLoadCompleteRef.current?.(applyFiltersRef.current(phase1Base))
       } else {
-        // ===== PHASE 2: Background (próx. 1–2s) =====
-        // Score de TODOS os animes
-        timeoutRef.current = setTimeout(() => {
+        const runPhase2 = () => {
+          if (cancelled || settledRef.current) return
           try {
             mark('phase2:start')
-            let phase2Recs = scoreRecommendations(
+            let phase2Base = scoreRecommendations(
               planningEntries,
               tasteProfile,
               selectedFilterGenre,
               recommenderOptions
             )
-
-            // Enrich e filtrar
-            phase2Recs = enrichRecommendations(phase2Recs, planningEntries)
-            phase2Recs = applyFilters(phase2Recs)
-
+            phase2Base = enrichRecommendations(phase2Base, planningEntries)
             mark('phase2:end')
             measure('phase2', 'phase2:start', 'phase2:end')
 
-            setRecommendations((prev) => {
-              if (prev === phase2Recs) return prev
-              if (
-                prev.length === phase2Recs.length &&
-                prev.every((item, idx) => item.id === phase2Recs[idx]?.id && item.predictedScore === phase2Recs[idx]?.predictedScore)
-              ) {
-                return prev
-              }
-              return phase2Recs
-            })
+            settledRef.current = true
+            setBaseState({ items: phase2Base, isPartial: false })
             setIsLoadingMore(false)
-            onLoadCompleteRef.current?.(phase2Recs)
+            onLoadCompleteRef.current?.(applyFiltersRef.current(phase2Base))
+            writeRecommendationCache(cacheKey, phase2Base).catch(() => {})
           } catch (err) {
             console.error('Error in Phase 2 (background scoring):', err)
             setError(err)
             setIsLoadingMore(false)
           }
-        }, 0) // Microtask: permite Phase 1 renderizar antes de iniciar Phase 2
+        }
+
+        // Fallback de corrida: se IDB demorar/travar, Phase 2 assume sem bloquear UI
+        timeoutRef.current = setTimeout(runPhase2, 50)
+
+        readRecommendationCache(cacheKey)
+          .then((cached) => {
+            if (cancelled || settledRef.current) return
+            if (cached && Array.isArray(cached.value)) {
+              clearTimeout(timeoutRef.current)
+              settledRef.current = true
+              mark('recsCache:hit')
+              setBaseState({ items: cached.value, isPartial: false })
+              setIsLoadingMore(false)
+              onLoadCompleteRef.current?.(applyFiltersRef.current(cached.value))
+            } else {
+              clearTimeout(timeoutRef.current)
+              timeoutRef.current = setTimeout(runPhase2, 0)
+            }
+          })
+          .catch(() => {
+            if (!cancelled && !settledRef.current) {
+              clearTimeout(timeoutRef.current)
+              timeoutRef.current = setTimeout(runPhase2, 0)
+            }
+          })
       }
     } catch (err) {
       console.error('Error in Phase 1 (initial scoring):', err)
@@ -368,26 +407,21 @@ export function useProgressiveRecommendationPipeline({
     }
 
     return () => {
+      cancelled = true
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current)
       }
     }
   }, [
+    safeEntries,
     planningEntries,
     tasteProfile,
     selectedFilterGenre,
     activeScope,
-    streamingBoost,
-    isStreamingOnly,
-    searchQuery,
-    selectedFormat,
-    selectedYear,
-    selectedBadge,
-    isSeasonOnly,
-    currentYear,
     recommenderOptions,
+    recommenderVersion,
     batchSize,
-    applyFilters,
+    cacheKey,
   ])
 
   return {

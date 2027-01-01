@@ -1,4 +1,4 @@
-# Product — AniMatch
+# Product — AniJunban
 
 **Atualizado em:** 12/12/2026
 
@@ -16,7 +16,7 @@ Fãs de anime que mantêm listas em **AniList**, **Kitsu** e/ou **MyAnimeList** 
 
 ## Product Purpose
 
-Resolver a paralisia de escolha na lista **Plan to Watch / Planning**: o AniMatch analisa as obras concluídas e avaliadas do usuário, constrói um perfil de gosto estatístico e ordena os títulos planejados com maior compatibilidade real — explicando o motivo de cada recomendação.
+Resolver a paralisia de escolha na lista **Plan to Watch / Planning**: o AniJunban analisa as obras concluídas e avaliadas do usuário, constrói um perfil de gosto estatístico e ordena os títulos planejados com maior compatibilidade real — explicando o motivo de cada recomendação.
 
 ### Capacidades Principais
 - **Multi-Provedor + Ensemble:** consulta direta ao AniList (GraphQL) e Kitsu (REST v3) e ao MyAnimeList (via proxy Cloudflare `/api/mal-proxy`), com consolidação unificada quando há 2+ contas conectadas.

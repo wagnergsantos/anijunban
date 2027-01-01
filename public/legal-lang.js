@@ -2,8 +2,8 @@
   function readStoredLang() {
     try {
       return (
-        window.localStorage.getItem('animatch_lang') ||
-        window.localStorage.getItem('animatch_language') ||
+        window.localStorage.getItem('anijunban_lang') ||
+        window.localStorage.getItem('anijunban_language') ||
         ''
       )
     } catch {
@@ -13,7 +13,7 @@
 
   function writeStoredLang(canonical) {
     try {
-      window.localStorage.setItem('animatch_lang', canonical)
+      window.localStorage.setItem('anijunban_lang', canonical)
     } catch {
       // Storage indisponivel ou bloqueado pelo navegador
     }

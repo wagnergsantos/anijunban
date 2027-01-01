@@ -71,7 +71,7 @@ def fetch_anilist(username: str):
     req = urllib.request.Request(
         url,
         data=data,
-        headers={"Content-Type": "application/json", "User-Agent": "AnimatchExporter/1.0"}
+        headers={"Content-Type": "application/json", "User-Agent": "AniJunbanExporter/1.0"}
     )
     
     try:
@@ -165,7 +165,7 @@ def fetch_mal(username: str):
 
 def fetch_kitsu(username: str, kitsu_token: str = ""):
     print(f"[*] Buscando Kitsu para '{username}'...")
-    headers = {"User-Agent": "AnimatchExporter/1.0"}
+    headers = {"User-Agent": "AniJunbanExporter/1.0"}
     if kitsu_token:
         headers["Authorization"] = f"Bearer {kitsu_token}"
 

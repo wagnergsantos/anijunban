@@ -40,7 +40,7 @@ export default function InstitutionalFooter({ onOpenLegalModal }) {
         </a>
         <span className={styles['footer-bullet']} aria-hidden="true">•</span>
         <a
-          href="https://github.com/wagnergsantos/animatch"
+          href="https://github.com/wagnergsantos/anijunban"
           target="_blank"
           rel="noopener noreferrer"
           className={styles['footer-link']}
@@ -50,7 +50,7 @@ export default function InstitutionalFooter({ onOpenLegalModal }) {
       </nav>
 
       <p className={styles['footer-copy']}>
-        {t('footer.tagline', '© 2026 AniMatch — Recomendações personalizadas e inteligentes de anime.')}
+        {t('footer.tagline', '© 2026 AniJunban — Recomendações personalizadas e inteligentes de anime.')}
       </p>
     </footer>
   )

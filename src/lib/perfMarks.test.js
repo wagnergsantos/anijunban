@@ -12,7 +12,7 @@ describe('perfMarks', () => {
     expect(isPerfEnabled()).toBe(true)
 
     // With explicit localStorage flag:
-    localStorage.setItem('animatch_debug_perf', '1')
+    localStorage.setItem('anijunban_debug_perf', '1')
     expect(isPerfEnabled()).toBe(true)
   })
 

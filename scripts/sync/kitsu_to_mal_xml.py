@@ -5,6 +5,7 @@ compatível com a importação do MyAnimeList e do AniList (Schema MAL v1.1.0).
 """
 
 import argparse
+import csv
 import gzip
 import json
 import math
@@ -104,7 +105,7 @@ def batch_resolve_mal_ids_via_anilist(pending_items: list[dict], batch_size: int
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "AnimatchKitsuExporter/1.0",
+        "User-Agent": "AniJunbanKitsuExporter/1.0",
     }
     resolved: dict[str, str] = {}
 
@@ -174,7 +175,7 @@ def fetch_kitsu_library(
     """
     print(f"[*] Buscando usuário Kitsu '{username}'...")
     headers = {
-        "User-Agent": "AnimatchKitsuExporter/1.0",
+        "User-Agent": "AniJunbanKitsuExporter/1.0",
         "Accept": "application/vnd.api+json",
     }
     if kitsu_token:
@@ -275,7 +276,11 @@ def fetch_kitsu_library(
                 "kitsu_id": kitsu_anime_id,
                 "mal_id": mal_id,
                 "anilist_id": anilist_id,
+                "used_fallback": False,
                 "search_title": en_jp or canonical_title or en_title or ja_jp,
+                "title_romaji": en_jp or "",
+                "title_english": en_title or "",
+                "title_japanese": ja_jp or "",
                 "series_title": title,
                 "series_type": series_type,
                 "series_episodes": total_episodes,
@@ -303,6 +308,7 @@ def fetch_kitsu_library(
             for r in raw_records:
                 if not r["mal_id"] and r["kitsu_id"] in resolved_map:
                     r["mal_id"] = resolved_map[r["kitsu_id"]]
+                    r["used_fallback"] = True
                     print(f"  [~] Fallback AniList resolveu MAL ID {r['mal_id']} para '{r['series_title']}'")
 
     mapped_entries = []
@@ -435,6 +441,25 @@ def write_export_files(xml_content: str, output_path: str, write_raw_xml: bool =
     return written
 
 
+def write_fallback_csv(entries: list[dict], csv_path: str) -> str:
+    """
+    Gera um CSV com os itens que precisaram do fallback do AniList.
+    Colunas: id_kitsu,Romaji,english,japanese,id_mal
+    """
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["id_kitsu", "Romaji", "english", "japanese", "id_mal"])
+        for r in entries:
+            writer.writerow([
+                r.get("kitsu_id", ""),
+                r.get("title_romaji", ""),
+                r.get("title_english", ""),
+                r.get("title_japanese", ""),
+                r.get("mal_id", ""),
+            ])
+    return csv_path
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Exporta lista de animes do Kitsu para o formato XML.gz do MyAnimeList / AniList."
@@ -483,6 +508,17 @@ def main():
     files = write_export_files(xml_content, args.output, write_raw_xml=args.raw_xml)
     for fpath in files:
         print(f"[OK] Arquivo gerado: {fpath} ({len(mapped)} animes)")
+
+    fallback_items = [r for r in mapped if r.get("used_fallback")]
+    if fallback_items:
+        if args.output.endswith(".xml.gz"):
+            csv_path = args.output[:-7] + "_fallback.csv"
+        elif args.output.endswith(".xml"):
+            csv_path = args.output[:-4] + "_fallback.csv"
+        else:
+            csv_path = args.output + "_fallback.csv"
+        write_fallback_csv(fallback_items, csv_path)
+        print(f"[OK] Lista de fallback gerada: {csv_path} ({len(fallback_items)} item(ns))")
 
     if unmapped:
         print(f"\n[!] {len(unmapped)} anime(s) ignorado(s) por não possuírem MAL ID:")

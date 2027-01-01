@@ -4,9 +4,11 @@ import { onRequestOptions as malOptions, onRequestPost as malPost } from './mal-
 import { onRequestOptions as translateOptions, onRequestPost as translatePost } from './translate.ts'
 
 describe('functions/_lib/cors', () => {
-  it('permite apenas a URL padrão de produção quando ALLOWED_ORIGINS não está definido', () => {
+  it('permite a URL padrão de produção e os domínios anijunban.com quando ALLOWED_ORIGINS não está definido', () => {
     expect(isAllowedOrigin('https://animatch-app.pages.dev')).toBe(true)
     expect(isAllowedOrigin('https://animatch-app.pages.dev/path')).toBe(true)
+    expect(isAllowedOrigin('https://anijunban.com')).toBe(true)
+    expect(isAllowedOrigin('https://www.anijunban.com')).toBe(true)
     expect(isAllowedOrigin('http://localhost:5173')).toBe(false)
     expect(isAllowedOrigin('http://127.0.0.1:5173')).toBe(false)
     expect(isAllowedOrigin('https://evil.pages.dev')).toBe(false)
@@ -14,9 +16,9 @@ describe('functions/_lib/cors', () => {
   })
 
   it('respeita SITE_URL e ALLOWED_ORIGINS via env', () => {
-    const env = { ALLOWED_ORIGINS: 'https://animatch.app, https://www.animatch.app' }
-    expect(isAllowedOrigin('https://animatch.app', env)).toBe(true)
-    expect(isAllowedOrigin('https://www.animatch.app', env)).toBe(true)
+    const env = { ALLOWED_ORIGINS: 'https://anijunban.com, https://www.anijunban.com' }
+    expect(isAllowedOrigin('https://anijunban.com', env)).toBe(true)
+    expect(isAllowedOrigin('https://www.anijunban.com', env)).toBe(true)
     expect(isAllowedOrigin('https://animatch-app.pages.dev', env)).toBe(false)
   })
 
@@ -155,7 +157,7 @@ describe('functions/api/translate', () => {
         headers: {
           Origin: badOrigin,
           'Content-Type': 'application/json',
-          'X-Requested-With': 'Animatch-Client',
+          'X-Requested-With': 'AniJunban-Client',
         },
         body: JSON.stringify({ text: 'A boy becomes a pirate.', animeId: 1, title: 'One Piece' }),
       })
@@ -180,7 +182,7 @@ describe('functions/api/translate', () => {
     vi.stubGlobal('caches', mockCaches)
 
     const env = {
-      ALLOWED_ORIGINS: 'https://animatch.app,https://www.animatch.app',
+      ALLOWED_ORIGINS: 'https://anijunban.com,https://www.anijunban.com',
       AI: {
         run: vi.fn().mockResolvedValue({ response: 'Um garoto se torna pirata.' }),
       },
@@ -191,13 +193,13 @@ describe('functions/api/translate', () => {
       waitUntilPromises.push(p)
     }
 
-    // 1. Primeira chamada de https://animatch.app (cache miss -> grava no Edge Cache)
-    const req1 = new Request('https://animatch.app/api/translate', {
+    // 1. Primeira chamada de https://anijunban.com (cache miss -> grava no Edge Cache)
+    const req1 = new Request('https://anijunban.com/api/translate', {
       method: 'POST',
       headers: {
-        Origin: 'https://animatch.app',
+        Origin: 'https://anijunban.com',
         'Content-Type': 'application/json',
-        'X-Requested-With': 'Animatch-Client',
+        'X-Requested-With': 'AniJunban-Client',
         'CF-Connecting-IP': '10.0.0.2',
       },
       body: JSON.stringify({ text: 'A boy becomes a pirate.', animeId: 21, title: 'One Piece' }),
@@ -207,7 +209,7 @@ describe('functions/api/translate', () => {
     await Promise.all(waitUntilPromises)
 
     expect(res1.status).toBe(200)
-    expect(res1.headers.get('Access-Control-Allow-Origin')).toBe('https://animatch.app')
+    expect(res1.headers.get('Access-Control-Allow-Origin')).toBe('https://anijunban.com')
     expect(res1.headers.get('Vary')).toBe('Origin')
 
     // Verificar que a resposta salva no cache NÃO contém Access-Control-Allow-Origin
@@ -215,13 +217,13 @@ describe('functions/api/translate', () => {
     const cachedEntry = Array.from(store.values())[0]
     expect(cachedEntry.headers.get('Access-Control-Allow-Origin')).toBeNull()
 
-    // 2. Segunda chamada de outra origem autorizada (https://www.animatch.app) -> cache hit
-    const req2 = new Request('https://animatch.app/api/translate', {
+    // 2. Segunda chamada de outra origem autorizada (https://www.anijunban.com) -> cache hit
+    const req2 = new Request('https://anijunban.com/api/translate', {
       method: 'POST',
       headers: {
-        Origin: 'https://www.animatch.app',
+        Origin: 'https://www.anijunban.com',
         'Content-Type': 'application/json',
-        'X-Requested-With': 'Animatch-Client',
+        'X-Requested-With': 'AniJunban-Client',
         'CF-Connecting-IP': '10.0.0.3',
       },
       body: JSON.stringify({ text: 'A boy becomes a pirate.', animeId: 21, title: 'One Piece' }),
@@ -229,7 +231,7 @@ describe('functions/api/translate', () => {
 
     const res2 = await translatePost({ request: req2, env, waitUntil } as any)
     expect(res2.status).toBe(200)
-    expect(res2.headers.get('Access-Control-Allow-Origin')).toBe('https://www.animatch.app')
+    expect(res2.headers.get('Access-Control-Allow-Origin')).toBe('https://www.anijunban.com')
     expect(res2.headers.get('Vary')).toBe('Origin')
     expect(env.AI.run).toHaveBeenCalledTimes(1)
 
@@ -253,7 +255,7 @@ describe('functions/api/translate', () => {
         headers: {
           Origin: 'https://animatch-app.pages.dev',
           'Content-Type': 'application/json',
-          'X-Requested-With': 'Animatch-Client',
+          'X-Requested-With': 'AniJunban-Client',
           'CF-Connecting-IP': ip,
         },
         body: JSON.stringify({
@@ -294,7 +296,7 @@ describe('functions/api/translate', () => {
       headers: {
         Origin: 'https://animatch-app.pages.dev',
         'Content-Type': 'application/json',
-        'X-Requested-With': 'Animatch-Client',
+        'X-Requested-With': 'AniJunban-Client',
         'CF-Connecting-IP': '10.0.0.12',
       },
       body: JSON.stringify({
@@ -315,6 +317,62 @@ describe('functions/api/translate', () => {
         source: 'workers-ai',
       })
       expect(env.AI.run).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('aceita header legado X-Requested-With: Animatch-Client na transição e rejeita cliente inválido', async () => {
+    vi.stubGlobal('caches', {
+      default: {
+        match: vi.fn().mockResolvedValue(undefined),
+        put: vi.fn().mockResolvedValue(undefined),
+      },
+    })
+
+    const env = {
+      AI: {
+        run: vi.fn().mockResolvedValue({ response: 'Um garoto se torna pirata.' }),
+      },
+    }
+
+    const legacyReq = new Request('https://animatch-app.pages.dev/api/translate', {
+      method: 'POST',
+      headers: {
+        Origin: 'https://animatch-app.pages.dev',
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'Animatch-Client',
+        'CF-Connecting-IP': '10.0.0.13',
+      },
+      body: JSON.stringify({
+        text: 'A boy becomes a pirate.',
+        targetLang: 'pt-BR',
+        animeId: 21,
+        title: 'One Piece',
+      }),
+    })
+
+    const invalidReq = new Request('https://animatch-app.pages.dev/api/translate', {
+      method: 'POST',
+      headers: {
+        Origin: 'https://animatch-app.pages.dev',
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'Invalid-Client',
+        'CF-Connecting-IP': '10.0.0.14',
+      },
+      body: JSON.stringify({
+        text: 'A boy becomes a pirate.',
+        targetLang: 'pt-BR',
+        animeId: 21,
+        title: 'One Piece',
+      }),
+    })
+
+    try {
+      const legacyRes = await translatePost({ request: legacyReq, env } as any)
+      expect(legacyRes.status).toBe(200)
+      const invalidRes = await translatePost({ request: invalidReq, env } as any)
+      expect(invalidRes.status).toBe(403)
     } finally {
       vi.unstubAllGlobals()
     }

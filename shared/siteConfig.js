@@ -1,4 +1,8 @@
 export const DEFAULT_SITE_URL = 'https://animatch-app.pages.dev'
+export const ADDITIONAL_DEFAULT_ORIGINS = Object.freeze([
+  'https://anijunban.com',
+  'https://www.anijunban.com',
+])
 
 export function normalizeOrigin(url) {
   return String(url || '').trim().replace(/\/+$/, '')
@@ -17,5 +21,5 @@ export function getAllowedOrigins(env = {}) {
     const normalized = list.map(normalizeOrigin).filter(Boolean)
     if (normalized.length > 0) return normalized
   }
-  return [getSiteUrl(env)]
+  return [...new Set([getSiteUrl(env), ...ADDITIONAL_DEFAULT_ORIGINS])]
 }

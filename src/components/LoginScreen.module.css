@@ -243,7 +243,7 @@
   gap: 2.75rem; /* ~44px */
 }
 
-/* 3. Como o AniMatch funciona & Cards */
+/* 3. Como o AniJunban funciona & Cards */
 .section-header {
   text-align: center;
   margin-bottom: var(--space-6);
@@ -657,7 +657,7 @@
   }
 }
 
-/* 5. Experimente o AniMatch (Search Box com Primary Glow) */
+/* 5. Experimente o AniJunban (Search Box com Primary Glow) */
 .experiment-box {
   background: var(--surface-2);
   border: 1.5px solid var(--color-primary);

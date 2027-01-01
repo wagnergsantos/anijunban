@@ -5,12 +5,12 @@
 > [!NOTE]
 > 英語版（[README.md](./README.md)）が原本であり、最新の内容が含まれている場合があります。
 
-# AniMatch
+# AniJunban
 
 <div align="center">
 
 ![Version](https://img.shields.io/badge/version-v0.9.0-F97316?style=flat)
-[![CI](https://img.shields.io/github/actions/workflow/status/wagnergsantos/animatch/ci.yml?branch=master&style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/wagnergsantos/animatch/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/wagnergsantos/anijunban/ci.yml?branch=master&style=flat&label=CI&logo=githubactions&logoColor=white)](https://github.com/wagnergsantos/anijunban/actions/workflows/ci.yml)
 ![Providers](https://img.shields.io/badge/providers-AniList%20%7C%20Kitsu%20%7C%20MAL-2B3137?style=flat)
 ![UI Languages](https://img.shields.io/badge/UI-EN%20%7C%20PT--BR%20%7C%20JA-2B3137?style=flat)
 ![Platform](https://img.shields.io/badge/platform-Web%20SPA%20%7C%20PWA-2B3137?style=flat)
@@ -22,14 +22,14 @@
 ![Supabase Auth & RLS](https://img.shields.io/badge/Supabase-Auth%20%26%20RLS-20232A?style=flat&logo=supabase&logoColor=3ECF8E)
 ![Cloudflare Pages & Workers AI](https://img.shields.io/badge/Cloudflare-Pages%20%26%20Workers%20AI-20232A?style=flat&logo=cloudflarepages&logoColor=F38020)
 
-[![Open AniMatch](https://img.shields.io/badge/OPEN%20ANIMATCH-WEB%20APP-F97316?style=for-the-badge&logo=googlechrome&logoColor=white)](https://animatch-app.pages.dev)
-[![Issues & Ideas](https://img.shields.io/badge/ISSUES%20%26%20IDEAS-GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wagnergsantos/animatch/issues)
+[![Open AniJunban](https://img.shields.io/badge/OPEN%20ANIJUNBAN-WEB%20APP-F97316?style=for-the-badge&logo=googlechrome&logoColor=white)](https://animatch-app.pages.dev)
+[![Issues & Ideas](https://img.shields.io/badge/ISSUES%20%26%20IDEAS-GITHUB-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/wagnergsantos/anijunban/issues)
 
 </div>
 
 複数のプロバイダー（**AniList**、**Kitsu**、**MyAnimeList**）と連携し、パーソナライズされたアニメ推薦と視聴履歴分析を提供する Web アプリケーションです。
 
-AniMatch はリスト特有の「どれを見ればいいか迷う」問題を解決します。**視聴済み・評価済みの履歴を分析し、*Plan to Watch / Planning*（視聴予定）リストの中から次にどのアニメを見るべきかを順位付けして提案します**。
+AniJunban はリスト特有の「どれを見ればいいか迷う」問題を解決します。**視聴済み・評価済みの履歴を分析し、*Plan to Watch / Planning*（視聴予定）リストの中から次にどのアニメを見るべきかを順位付けして提案します**。
 
 ランキングの算出にはブラックボックスや生成 AI を使わず、**決定論的な数学・統計モデル**（ベイズ推論、頻度の *lift* 分析、コンテンツ類似度、スコアアンサンブルなど）を用いて、あなたの好みに合う作品を予測します。
 
@@ -72,7 +72,7 @@ AniMatch はリスト特有の「どれを見ればいいか迷う」問題を�
 
 ## 推薦エンジンの仕組み
 
-生成 AI やブラックボックスな手法とは異なり、AniMatch は視聴予定リストの順位付けに特化した透明性の高いデータ分析・統計パイプラインで動作します。
+生成 AI やブラックボックスな手法とは異なり、AniJunban は視聴予定リストの順位付けに特化した透明性の高いデータ分析・統計パイプラインで動作します。
 
 ```
 [ 視聴済み作品とスコア ]              [ 視聴予定リスト (Planning) ]
@@ -104,7 +104,7 @@ AniMatch はリスト特有の「どれを見ればいいか迷う」問題を�
 
 > [!NOTE]
 > **統計エンジンと AI の分離**:
-> AniMatch の推薦エンジンは **100% 決定論的かつ統計的**（重み付きベイズ推論、頻度 lift、MMR）であり、スコア計算やランキングに LLM や生成 AI は一切使用していません。生成 AI（Cloudflare Workers AI の Llama 3、`functions/api/translate.ts` 経由）は、インターフェースがポルトガル語に設定されている場合に **英語のあらすじをブラジルポルトガル語（`pt-BR`）へオンデマンド翻訳する層でのみ** 使用されます。**インターフェース**は 3 言語（`pt-BR`、`en`、`ja`）に対応していますが、英語や日本語へのあらすじ自動翻訳は行っていません（これらの言語では API が提供する英語原文が表示されます）。
+> AniJunban の推薦エンジンは **100% 決定論的かつ統計的**（重み付きベイズ推論、頻度 lift、MMR）であり、スコア計算やランキングに LLM や生成 AI は一切使用していません。生成 AI（Cloudflare Workers AI の Llama 3、`functions/api/translate.ts` 経由）は、インターフェースがポルトガル語に設定されている場合に **英語のあらすじをブラジルポルトガル語（`pt-BR`）へオンデマンド翻訳する層でのみ** 使用されます。**インターフェース**は 3 言語（`pt-BR`、`en`、`ja`）に対応していますが、英語や日本語へのあらすじ自動翻訳は行っていません（これらの言語では API が提供する英語原文が表示されます）。
 
 ---
 
@@ -119,8 +119,8 @@ AniMatch はリスト特有の「どれを見ればいいか迷う」問題を�
 
 1. リポジトリをクローン：
 ```bash
-git clone https://github.com/wagnergsantos/animatch.git
-cd animatch
+git clone https://github.com/wagnergsantos/anijunban.git
+cd anijunban
 ```
 
 2. 依存関係をインストール：

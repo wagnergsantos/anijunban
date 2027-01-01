@@ -771,12 +771,12 @@ describe('Dashboard', () => {
     fireEvent.click(headerWrappedBtn)
 
     expect(screen.getByRole('dialog')).toBeInTheDocument()
-    expect(screen.getByText(/Seu AniMatch Wrapped/i)).toBeInTheDocument()
+    expect(screen.getByText(/Seu AniJunban Wrapped/i)).toBeInTheDocument()
 
     // Close modal
     const closeBtn = screen.getByRole('button', { name: /Fechar/i })
     fireEvent.click(closeBtn)
-    expect(screen.queryByText(/Seu AniMatch Wrapped/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Seu AniJunban Wrapped/i)).not.toBeInTheDocument()
 
     // Switch to Statistics tab: Wrapped button is kept in header only, not duplicated in statistics export buttons
     fireEvent.click(screen.getByRole('button', { name: /Estatísticas/i }))
@@ -956,16 +956,16 @@ describe('Dashboard', () => {
       // Switch to pure
       fireEvent.click(pureBtn)
       expect(pureBtn).toHaveAttribute('aria-selected', 'true')
-      expect(localStorage.getItem('animatch_rec_view')).toBe('pure')
+      expect(localStorage.getItem('anijunban_rec_view')).toBe('pure')
 
       // Switch to season
       fireEvent.click(seasonBtn)
       expect(seasonBtn).toHaveAttribute('aria-selected', 'true')
-      expect(localStorage.getItem('animatch_rec_view')).toBe('season')
+      expect(localStorage.getItem('anijunban_rec_view')).toBe('season')
     })
 
     it('falls back safely to foryou when localStorage contains an invalid feed mode', async () => {
-      localStorage.setItem('animatch_rec_view', JSON.stringify('invalid_corrupted_mode'))
+      localStorage.setItem('anijunban_rec_view', JSON.stringify('invalid_corrupted_mode'))
 
       render(
         <Dashboard
@@ -1129,7 +1129,7 @@ describe('Dashboard', () => {
     })
 
     it('records active search term into localStorage history when opening a card (SE 4.3)', async () => {
-      window.localStorage.removeItem('animatch_search_history')
+      window.localStorage.removeItem('anijunban_search_history')
       const entries = [
         { status: 'COMPLETED', score: 9, media: { id: 1, title: { romaji: 'Seed Action' }, genres: ['Action'] } },
         { status: 'PLANNING', media: { id: 10, title: { romaji: 'Frieren Journey', english: 'Frieren Journey' }, format: 'TV', genres: ['Action'], averageScore: 90 } },
@@ -1159,7 +1159,7 @@ describe('Dashboard', () => {
       fireEvent.click(screen.getByText('Frieren Journey'))
 
       await waitFor(() => {
-        expect(JSON.parse(window.localStorage.getItem('animatch_search_history') || '[]')).toContain('Frieren')
+        expect(JSON.parse(window.localStorage.getItem('anijunban_search_history') || '[]')).toContain('Frieren')
       })
     })
   })

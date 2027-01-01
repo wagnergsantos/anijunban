@@ -149,7 +149,7 @@ export default function AuthModal({
     try {
       if (typeof window !== 'undefined' && window.sessionStorage) {
         window.sessionStorage.setItem(
-          'animatch_pending_oauth_terms',
+          'anijunban_pending_oauth_terms',
           JSON.stringify({
             accepted_terms_at: new Date().toISOString(),
             terms_version: '1.0',
@@ -206,7 +206,7 @@ export default function AuthModal({
 
         <div className={styles.header}>
           <h2 id="auth-modal-title" className={styles.title}>
-            {t('auth.account', 'Conta AniMatch')}
+            {t('auth.account', 'Conta AniJunban')}
           </h2>
           <p className={styles.subtitle}>
             {t('auth.sync_desc', 'Sincronize suas preferências e contas vinculadas na nuvem.')}

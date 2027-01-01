@@ -5,7 +5,7 @@ import { useCallback, useState } from 'react'
  * disparada por evento do usuário (clique, submit, parâmetro de URL) — não
  * por mount automático. É o par de `useItems()` (template em
  * arquitetura_inicial/) para o caso "ação", não "consulta": `handleLogin` do
- * AniMatch é acionado por clique/URL, não por efeito de montagem, então o
+ * AniJunban é acionado por clique/URL, não por efeito de montagem, então o
  * hook de fetch-automático do template não se encaixa aqui.
  *
  * `actionFn` deve tratar seus próprios efeitos colaterais de sucesso
