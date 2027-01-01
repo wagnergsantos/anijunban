@@ -87,7 +87,7 @@ describe('smoke-prod', () => {
             { headers: { 'x-content-type-options': 'nosniff' } }
           ),
         '/robots.txt': () =>
-          makeResponse('User-agent: *\nSitemap: https://animatch-app.pages.dev/sitemap.xml\n'),
+          makeResponse('User-agent: *\nSitemap: https://anijunban.pages.dev/sitemap.xml\n'),
       }),
     })
 

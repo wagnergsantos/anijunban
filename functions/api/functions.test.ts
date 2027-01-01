@@ -5,8 +5,8 @@ import { onRequestOptions as translateOptions, onRequestPost as translatePost } 
 
 describe('functions/_lib/cors', () => {
   it('permite a URL padrão de produção e os domínios anijunban.com quando ALLOWED_ORIGINS não está definido', () => {
-    expect(isAllowedOrigin('https://animatch-app.pages.dev')).toBe(true)
-    expect(isAllowedOrigin('https://animatch-app.pages.dev/path')).toBe(true)
+    expect(isAllowedOrigin('https://anijunban.pages.dev')).toBe(true)
+    expect(isAllowedOrigin('https://anijunban.pages.dev/path')).toBe(true)
     expect(isAllowedOrigin('https://anijunban.com')).toBe(true)
     expect(isAllowedOrigin('https://www.anijunban.com')).toBe(true)
     expect(isAllowedOrigin('http://localhost:5173')).toBe(false)
@@ -19,20 +19,20 @@ describe('functions/_lib/cors', () => {
     const env = { ALLOWED_ORIGINS: 'https://anijunban.com, https://www.anijunban.com' }
     expect(isAllowedOrigin('https://anijunban.com', env)).toBe(true)
     expect(isAllowedOrigin('https://www.anijunban.com', env)).toBe(true)
-    expect(isAllowedOrigin('https://animatch-app.pages.dev', env)).toBe(false)
+    expect(isAllowedOrigin('https://anijunban.pages.dev', env)).toBe(false)
   })
 
   it('inclui Vary: Origin nos headers CORS', () => {
-    const req = new Request('https://animatch-app.pages.dev/api/mal-proxy', {
-      headers: { Origin: 'https://animatch-app.pages.dev' },
+    const req = new Request('https://anijunban.pages.dev/api/mal-proxy', {
+      headers: { Origin: 'https://anijunban.pages.dev' },
     })
     const headers = getCorsHeaders(req)
-    expect(headers['Access-Control-Allow-Origin']).toBe('https://animatch-app.pages.dev')
+    expect(headers['Access-Control-Allow-Origin']).toBe('https://anijunban.pages.dev')
     expect(headers.Vary).toBe('Origin')
   })
 
   it('rejeita cross-site em Sec-Fetch-Site', () => {
-    const req = new Request('https://animatch-app.pages.dev/api/mal-proxy', {
+    const req = new Request('https://anijunban.pages.dev/api/mal-proxy', {
       headers: { 'Sec-Fetch-Site': 'cross-site' },
     })
     expect(validateRequestOrigin(req).allowed).toBe(false)
@@ -45,18 +45,18 @@ describe('functions/api/mal-proxy', () => {
   })
 
   it('OPTIONS retorna 204 com allowlist e Vary: Origin (sem wildcard *)', async () => {
-    const req = new Request('https://animatch-app.pages.dev/api/mal-proxy', {
+    const req = new Request('https://anijunban.pages.dev/api/mal-proxy', {
       method: 'OPTIONS',
-      headers: { Origin: 'https://animatch-app.pages.dev' },
+      headers: { Origin: 'https://anijunban.pages.dev' },
     })
     const res = await malOptions({ request: req, env: { MAL_CLIENT_ID: 'test' } })
     expect(res.status).toBe(204)
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://animatch-app.pages.dev')
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://anijunban.pages.dev')
     expect(res.headers.get('Vary')).toBe('Origin')
   })
 
   it('bloqueia origem não autorizada (incluindo localhost) com HTTP 403', async () => {
-    const req = new Request('https://animatch-app.pages.dev/api/mal-proxy', {
+    const req = new Request('https://anijunban.pages.dev/api/mal-proxy', {
       method: 'POST',
       headers: {
         Origin: 'http://localhost:5173',
@@ -72,10 +72,10 @@ describe('functions/api/mal-proxy', () => {
     const timeoutErr = new DOMException('The operation was aborted due to timeout', 'TimeoutError')
     vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(timeoutErr)
 
-    const req = new Request('https://animatch-app.pages.dev/api/mal-proxy', {
+    const req = new Request('https://anijunban.pages.dev/api/mal-proxy', {
       method: 'POST',
       headers: {
-        Origin: 'https://animatch-app.pages.dev',
+        Origin: 'https://anijunban.pages.dev',
         'Content-Type': 'application/json',
         'cf-connecting-ip': '10.0.0.1',
       },
@@ -116,10 +116,10 @@ describe('functions/api/mal-proxy', () => {
       )
     )
 
-    const req = new Request('https://animatch-app.pages.dev/api/mal-proxy', {
+    const req = new Request('https://anijunban.pages.dev/api/mal-proxy', {
       method: 'POST',
       headers: {
-        Origin: 'https://animatch-app.pages.dev',
+        Origin: 'https://anijunban.pages.dev',
         'Content-Type': 'application/json',
         'cf-connecting-ip': '10.0.0.2',
       },
@@ -140,19 +140,19 @@ describe('functions/api/translate', () => {
   })
 
   it('OPTIONS retorna Vary: Origin sem wildcard', async () => {
-    const req = new Request('https://animatch-app.pages.dev/api/translate', {
+    const req = new Request('https://anijunban.pages.dev/api/translate', {
       method: 'OPTIONS',
-      headers: { Origin: 'https://animatch-app.pages.dev' },
+      headers: { Origin: 'https://anijunban.pages.dev' },
     })
     const res = await translateOptions({ request: req, env: {} } as any)
     expect(res.status).toBe(204)
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://animatch-app.pages.dev')
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://anijunban.pages.dev')
     expect(res.headers.get('Vary')).toBe('Origin')
   })
 
   it('rejeita localhost e preview *.pages.dev com HTTP 403', async () => {
     for (const badOrigin of ['http://localhost:5173', 'https://preview.pages.dev']) {
-      const req = new Request('https://animatch-app.pages.dev/api/translate', {
+      const req = new Request('https://anijunban.pages.dev/api/translate', {
         method: 'POST',
         headers: {
           Origin: badOrigin,
@@ -250,10 +250,10 @@ describe('functions/api/translate', () => {
     ]
 
     for (const { targetLang, ip } of cases) {
-      const req = new Request('https://animatch-app.pages.dev/api/translate', {
+      const req = new Request('https://anijunban.pages.dev/api/translate', {
         method: 'POST',
         headers: {
-          Origin: 'https://animatch-app.pages.dev',
+          Origin: 'https://anijunban.pages.dev',
           'Content-Type': 'application/json',
           'X-Requested-With': 'AniJunban-Client',
           'CF-Connecting-IP': ip,
@@ -291,10 +291,10 @@ describe('functions/api/translate', () => {
       },
     }
 
-    const req = new Request('https://animatch-app.pages.dev/api/translate', {
+    const req = new Request('https://anijunban.pages.dev/api/translate', {
       method: 'POST',
       headers: {
-        Origin: 'https://animatch-app.pages.dev',
+        Origin: 'https://anijunban.pages.dev',
         'Content-Type': 'application/json',
         'X-Requested-With': 'AniJunban-Client',
         'CF-Connecting-IP': '10.0.0.12',
@@ -336,10 +336,10 @@ describe('functions/api/translate', () => {
       },
     }
 
-    const legacyReq = new Request('https://animatch-app.pages.dev/api/translate', {
+    const legacyReq = new Request('https://anijunban.pages.dev/api/translate', {
       method: 'POST',
       headers: {
-        Origin: 'https://animatch-app.pages.dev',
+        Origin: 'https://anijunban.pages.dev',
         'Content-Type': 'application/json',
         'X-Requested-With': 'Animatch-Client',
         'CF-Connecting-IP': '10.0.0.13',
@@ -352,10 +352,10 @@ describe('functions/api/translate', () => {
       }),
     })
 
-    const invalidReq = new Request('https://animatch-app.pages.dev/api/translate', {
+    const invalidReq = new Request('https://anijunban.pages.dev/api/translate', {
       method: 'POST',
       headers: {
-        Origin: 'https://animatch-app.pages.dev',
+        Origin: 'https://anijunban.pages.dev',
         'Content-Type': 'application/json',
         'X-Requested-With': 'Invalid-Client',
         'CF-Connecting-IP': '10.0.0.14',

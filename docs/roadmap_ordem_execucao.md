@@ -50,7 +50,7 @@ docs/
 
 1. Comprar domínio internacional (sem `.br`) no Cloudflare Registrar.
 2. Adicionar custom domain no Cloudflare Pages.
-3. Configurar **Bulk Redirects** de `animatch-app.pages.dev` → domínio próprio.
+3. Configurar **Bulk Redirects** de `anijunban.pages.dev` → domínio próprio.
 4. Criar regras de **Rate Limiting no WAF** para `/api/mal-proxy*` e `/api/translate*` (ex.: 30 req/min por IP → HTTP 429).
 5. Configurar `VITE_SITE_URL` e `ALLOWED_ORIGINS` (Cloudflare Pages e Supabase `SITE_URL`/`ALLOWED_ORIGINS`) com o novo domínio + redeploy.
 6. Atualizar `Site URL` e `Redirect URLs` no Supabase Auth (opcional: `additional_redirect_urls` em `supabase/config.toml`).
