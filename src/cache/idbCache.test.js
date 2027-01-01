@@ -5,12 +5,19 @@ import {
   clearIdbCache,
   clearAllLocalData,
   buildProviderCacheKey,
+  openDatabase,
+  IDB_DB_VERSION,
   MAX_IDB_ENTRIES,
 } from './idbCache.js'
 import { DEFAULT_CACHE_TTL } from './apiCache.js'
+import { IDB_CONFIG } from '../lib/storageKeys.js'
 
-function createFakeIndexedDB() {
+function createFakeIndexedDB({ initialVersion = 0, initialStores = {} } = {}) {
   const stores = new Map()
+  for (const [name, entries] of Object.entries(initialStores)) {
+    stores.set(name, new Map(entries))
+  }
+  let currentVersion = initialVersion
 
   const createObjectStoreInstance = (name) => {
     if (!stores.has(name)) {
@@ -43,6 +50,14 @@ function createFakeIndexedDB() {
         })
         return req
       },
+      clear() {
+        const req = { result: undefined, onsuccess: null, onerror: null }
+        map.clear()
+        queueMicrotask(() => {
+          req.onsuccess?.({ target: req })
+        })
+        return req
+      },
       getAll() {
         const req = { result: [], onsuccess: null, onerror: null }
         queueMicrotask(() => {
@@ -56,7 +71,7 @@ function createFakeIndexedDB() {
 
   return {
     _stores: stores,
-    open() {
+    open(_name, version = 1) {
       const req = {
         result: null,
         onupgradeneeded: null,
@@ -74,7 +89,8 @@ function createFakeIndexedDB() {
           }),
         }
         req.result = db
-        if (!stores.has('anime_lists')) {
+        if (version > currentVersion) {
+          currentVersion = version
           req.onupgradeneeded?.({ target: req })
         }
         req.onsuccess?.({ target: req })
@@ -219,6 +235,58 @@ describe('idbCache', () => {
     } finally {
       vi.unstubAllGlobals()
     }
+  })
+
+  it('upgrade v1 → v2 cria store recommendations preservando anime_lists intacta', async () => {
+    const existingKey = buildProviderCacheKey('anilist', 'legacyUser')
+    const existingRecord = {
+      cacheKey: existingKey,
+      value: [{ status: 'COMPLETED', score: 10, media: { id: 777 } }],
+      timestamp: Date.now(),
+    }
+    const v1Db = createFakeIndexedDB({
+      initialVersion: 1,
+      initialStores: {
+        [IDB_CONFIG.STORE_NAME]: [[existingKey, existingRecord]],
+      },
+    })
+    vi.stubGlobal('indexedDB', v1Db)
+    if (typeof window !== 'undefined') {
+      window.indexedDB = v1Db
+    }
+
+    expect(IDB_DB_VERSION).toBe(2)
+    const db = await openDatabase()
+    expect(db).not.toBeNull()
+    expect(db.objectStoreNames.contains(IDB_CONFIG.STORE_NAME)).toBe(true)
+    expect(db.objectStoreNames.contains(IDB_CONFIG.RECS_STORE)).toBe(true)
+
+    const preserved = await readIdbCache(existingKey)
+    expect(preserved).not.toBeNull()
+    expect(preserved.value).toEqual(existingRecord.value)
+  })
+
+  it('clearAllLocalData limpa tanto anime_lists quanto recommendations', async () => {
+    const listKey = buildProviderCacheKey('anilist', 'alice')
+    await writeIdbCache(listKey, [{ id: 1 }])
+
+    const db = await openDatabase()
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_CONFIG.RECS_STORE, 'readwrite')
+      const req = tx.objectStore(IDB_CONFIG.RECS_STORE).put({
+        cacheKey: 'recs:anilist:abcd1234:1:00000000:ALL',
+        value: [{ id: 10, predictedScore: 9.1 }],
+        timestamp: Date.now(),
+      })
+      req.onsuccess = () => resolve()
+    })
+
+    expect(fakeIdb._stores.get(IDB_CONFIG.RECS_STORE).size).toBe(1)
+
+    await clearAllLocalData()
+
+    expect(fakeIdb._stores.get(IDB_CONFIG.STORE_NAME).size).toBe(0)
+    expect(fakeIdb._stores.get(IDB_CONFIG.RECS_STORE).size).toBe(0)
   })
 })
 

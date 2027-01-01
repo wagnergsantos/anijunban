@@ -16,7 +16,7 @@
 | **A4** Priorização de imagens (`preconnect` + `fetchPriority="high"`) | perf | ✅ Concluído | `AnimeCard`, `AnimeRow`, `index.html` |
 | **B2** Motion e `:focus-visible` no card (`prefers-reduced-motion`) | a11y/ui | ✅ Concluído | `AnimeCard.module.css` |
 | **B4** Acessibilidade nos filtros + `aria-live` de resultados | a11y | ✅ Concluído | `FilterBar.jsx`, `RecommendationGrid.jsx` |
-| **A3** Cache de recomendações pontuadas em IndexedDB | perf | ✅ Gate G1 Aprovado | Mediana `phase2`: 781–1720ms (> 100ms); promovido para a Janela pré-B1 (`PB-3`) |
+| **A3** Cache de recomendações pontuadas em IndexedDB | perf | ✅ Concluído (12/12/2026) | Mediana `phase2`: 781–1720ms (> 100ms); entregue na Janela pré-B1 (`PB-3`) |
 | **C1** Web Worker para scoring (Phase 2) | perf | ✅ Gate G2 Aprovado | Mediana `phase1`: 232–402ms (> 200ms) + 4–7 Long Tasks > 50ms; entra na Trilha C |
 | ~~B1~~ Destaque "Top Match" para scores ≥ 8.5 | ui | ❌ Descartado | Selo removido intencionalmente; substituído pelos tiers de Match da repaginada v3 |
 | ~~B3~~ Letter-spacing `-0.05em` em headings | ui | ❌ Descartado | Premissa não conferia com o código |
@@ -125,11 +125,11 @@ Ao reabrir o app com a mesma lista, pular Phase 2 e exibir a lista completa já 
 - `src/hooks/useProgressiveRecommendationPipeline.js`
 
 ### Critérios de aceite
-- [ ] Hit de cache elimina Phase 2 (verificado via `perfMarks`)
-- [ ] Adicionar 1 anime à lista ou bump de `RECOMMENDER_VERSION` → miss
-- [ ] Trocar filtro de formato/ano/busca → hit (filtro em memória)
-- [ ] IDB indisponível → fallback transparente sem erro
-- [ ] `clearAllLocalData` limpa `recommendations`; upgrade v1 → v2 preserva `anime_lists`
+- [x] Hit de cache elimina Phase 2 (verificado via `perfMarks`)
+- [x] Adicionar 1 anime à lista ou bump de `RECOMMENDER_VERSION` → miss
+- [x] Trocar filtro de formato/ano/busca → hit (filtro em memória)
+- [x] IDB indisponível → fallback transparente sem erro
+- [x] `clearAllLocalData` limpa `recommendations`; upgrade v1 → v2 preserva `anime_lists`
 
 ---
 

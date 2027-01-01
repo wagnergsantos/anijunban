@@ -24,6 +24,7 @@ export const CACHE_PREFIXES = Object.freeze({
 export const IDB_CONFIG = Object.freeze({
   DB_NAME: 'animatch_db',
   STORE_NAME: 'anime_lists',
+  RECS_STORE: 'recommendations',
 })
 
 export const KNOWN_LOCAL_STORAGE_KEYS = Object.freeze(Object.values(STORAGE_KEYS))

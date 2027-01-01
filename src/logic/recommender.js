@@ -1,3 +1,5 @@
+export const RECOMMENDER_VERSION = 1
+
 export const DEFAULT_MIN_GENRE_COUNT = 2
 export const DEFAULT_CONFIDENCE_CONSTANT = 25
 export const DEFAULT_SCORE_STD_DEV = 1.2

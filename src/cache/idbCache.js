@@ -12,8 +12,9 @@ import {
 } from '../lib/storageKeys.js'
 
 const DB_NAME = IDB_CONFIG.DB_NAME
-const DB_VERSION = 1
+export const IDB_DB_VERSION = 2
 const STORE_NAME = IDB_CONFIG.STORE_NAME
+const RECS_STORE = IDB_CONFIG.RECS_STORE
 export const MAX_IDB_ENTRIES = 20
 
 function getIdbFactory() {
@@ -26,18 +27,21 @@ function getIdbFactory() {
   return null
 }
 
-function openDatabase() {
+export function openDatabase() {
   const idb = getIdbFactory()
   if (!idb) return Promise.resolve(null)
 
   return new Promise((resolve) => {
     try {
-      const request = idb.open(DB_NAME, DB_VERSION)
+      const request = idb.open(DB_NAME, IDB_DB_VERSION)
 
       request.onupgradeneeded = (event) => {
         const db = event.target?.result || request.result
         if (db && !db.objectStoreNames.contains(STORE_NAME)) {
           db.createObjectStore(STORE_NAME, { keyPath: 'cacheKey' })
+        }
+        if (db && !db.objectStoreNames.contains(RECS_STORE)) {
+          db.createObjectStore(RECS_STORE, { keyPath: 'cacheKey' })
         }
       }
 
@@ -192,9 +196,41 @@ export async function clearIdbCache(cacheKey) {
   })
 }
 
+async function clearObjectStore(db, storeName) {
+  if (!db || !db.objectStoreNames?.contains?.(storeName)) return
+
+  await new Promise((resolve) => {
+    try {
+      const tx = db.transaction(storeName, 'readwrite')
+      const store = tx.objectStore(storeName)
+      if (typeof store.clear === 'function') {
+        const req = store.clear()
+        req.onsuccess = () => resolve()
+        req.onerror = () => resolve()
+      } else if (typeof store.getAll === 'function') {
+        const getAllReq = store.getAll()
+        getAllReq.onsuccess = () => {
+          const allRecords = Array.isArray(getAllReq.result) ? getAllReq.result : []
+          for (const item of allRecords) {
+            if (item?.cacheKey) {
+              store.delete(item.cacheKey)
+            }
+          }
+          resolve()
+        }
+        getAllReq.onerror = () => resolve()
+      } else {
+        resolve()
+      }
+    } catch {
+      resolve()
+    }
+  })
+}
+
 /**
  * Remove todos os dados locais do AniMatch:
- * - Limpa todas as entradas do object store `anime_lists` no IndexedDB (`animatch_db`)
+ * - Limpa todas as entradas dos object stores (`anime_lists`, `recommendations`) no IndexedDB (`animatch_db`)
  * - Remove todas as chaves `animatch_*` do `localStorage`
  *
  * @returns {Promise<void>}
@@ -241,32 +277,7 @@ export async function clearAllLocalData() {
   const db = await openDatabase()
   if (!db) return
 
-  await new Promise((resolve) => {
-    try {
-      const tx = db.transaction(STORE_NAME, 'readwrite')
-      const store = tx.objectStore(STORE_NAME)
-      if (typeof store.clear === 'function') {
-        const req = store.clear()
-        req.onsuccess = () => resolve()
-        req.onerror = () => resolve()
-      } else if (typeof store.getAll === 'function') {
-        const getAllReq = store.getAll()
-        getAllReq.onsuccess = () => {
-          const allRecords = Array.isArray(getAllReq.result) ? getAllReq.result : []
-          for (const item of allRecords) {
-            if (item?.cacheKey) {
-              store.delete(item.cacheKey)
-            }
-          }
-          resolve()
-        }
-        getAllReq.onerror = () => resolve()
-      } else {
-        resolve()
-      }
-    } catch {
-      resolve()
-    }
-  })
+  await clearObjectStore(db, STORE_NAME)
+  await clearObjectStore(db, RECS_STORE)
 }
 
